@@ -312,7 +312,7 @@ class Session:
 
 	# The end
 
-	def end(self, *, kill=False, allowed=()):
+	def end(self, *, kill=False, allowed=(), ignoring=()):
 		"""Linda ends by herself, with nothing in her log that is an error. allowed: patterns of errors the test expects."""
 		process = self.nvda.process
 		if kill:
@@ -322,7 +322,7 @@ class Session:
 		process.terminate()
 		assert self.nvda.waitForExit(30) == 0, self.nvda.describe()
 		if not allowed:
-			self.nvda.assertClean(logNames=("nvda.log",))
+			self.nvda.assertClean(logNames=("nvda.log",), ignoring=ignoring)
 			return
 		self.nvda.assertClean(ignoring=("logErrors",))
 		log = self.log
