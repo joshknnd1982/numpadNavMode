@@ -37,9 +37,18 @@ example, Linda+Numpad 8 is Linda+Up Arrow, which reads the line.
 
 Press Alt+Linda+Numpad Plus again. You hear "Numpad mode NVDA." The numpad reads for Linda again. NVDA in that message is Linda.
 
-The add-on speaks the language you chose for Linda, where it has a translation: Bulgarian, Chinese (simplified), Finnish,
-French, Galician, German, Portuguese (Brazil and Portugal), Romanian, Russian, Spanish, Turkish and Ukrainian. In a few of them a
-word or two is still English. In every other language it speaks English.
+## Languages
+
+The add-on speaks the language you chose for Linda, in all 63 of her languages.
+
+The add-on's own translators made thirteen of them: Bulgarian, Chinese (simplified), Finnish, French, Galician, German,
+Portuguese (Brazil and Portugal), Romanian, Russian, Spanish, Turkish and Ukrainian. The other fifty, and a few sentences that
+were still English in the thirteen, were written by Claude, an AI, for this package. They use the words of Linda's own
+translations for the numpad and for Num Lock, but no native speaker has checked them. The less common a language is, the more
+likely are mistakes. If something is wrong, please say so at https://github.com/joshknnd1982/numpadNavMode/issues, or correct it
+in the file `linux/translations.txt`.
+
+The guide inside the add-on is in English for most languages.
 
 ## Settings
 
@@ -64,13 +73,14 @@ is kept in another folder, and the message says where.
 In a real Linda on a desktop without a screen, every numpad key was pressed with no modifier, with Shift, with Control and with
 both, and the program with the text wrote down which keys it got and where the cursor went. This was done with the desktop and the
 laptop layout, and in both ways in which Linda can get the keys. The settings, configuration profiles, Num Lock, a page in Firefox,
-the messages in every language it has, and the small window with Linda and with Orca were tested too.
+the messages in every language of Linda, and the small window with Linda and with Orca were tested too.
 
 Not tested: a real keyboard and a laptop's own numpad keys behind Fn.
 
 ## Who made it
 
 Numpad Nav Mode was written by Luke Davis of Open Source Systems, Ltd., and is maintained by Luke Davis and Joseph Lee, with
-translations by many people. Its home is https://github.com/opensourcesys/numpadNavMode. The program and its translations are not
-changed here. Josh Kennedy brought it to Linda. It is free software under the GNU General Public License, version 2 or, at your
+translations by many people. Its home is https://github.com/opensourcesys/numpadNavMode. Their translations are not changed here,
+and the program is changed in one thing: it asks the display whether Num Lock is on, because Linda does not know that until the
+first key is pressed. Josh Kennedy brought it to Linda. It is free software under the GNU General Public License, version 2 or, at your
 option, any later version.

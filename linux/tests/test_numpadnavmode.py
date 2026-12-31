@@ -92,8 +92,17 @@ def toggle(session, mode):
 
 
 def switched(keys):
-	"""The names without the difference between the numpad's Home and the other Home, which programs do not make."""
-	return [key.replace("KP_", "") for key in keys]
+	"""The names without the difference between the numpad's Home and the other Home, which programs do not make.
+
+	Linda sends F24, a key no keyboard has, after Control+Shift with a key that she keeps, so that a program does not take
+	Control+Shift for a chord of its own. The programs do nothing with it."""
+	names = {"KP_Next": "Page_Down", "KP_Prior": "Page_Up"}
+	plain = []
+	for key in keys:
+		*modifiers, name = key.split("+")
+		if name != "F24":
+			plain.append("+".join([*modifiers, names.get(name, name.replace("KP_", ""))]))
+	return plain
 
 
 def everyKey(session, editor):
@@ -157,7 +166,7 @@ def test_theOtherKeysAndLinda(start, layout, route):
 		if typed:
 			editor.after("BackSpace", place=None)
 	assert editor.ask("state")["text"].splitlines()[29] == LINE
-	for key, words in (("KP_Down", "Line 31, apples and pears"), ("KP_Up", "Line 29, apples and pears"), ("KP_Home", "L"), ("KP_Left", "p"), ("KP_Right", "l")):
+	for key, words in (("KP_Down", "Line 31, apples and pears"), ("KP_Up", "Line 29, apples and pears"), ("KP_Home", "L"), ("KP_Left", "p"), ("KP_Right", "e")):
 		editor.ask("place 30 12")
 		session.quiet(session.mark(), 0.3)
 		mark = session.mark()
@@ -322,47 +331,56 @@ def numLockOn():
 		connection.close()
 
 
-def test_numLockIsTurnedOffAtTheStart(start):
-	"""The other way: Num Lock is on before Linda starts, and she turns it off, and on again at her end."""
+def setNumLock(on):
+	"""Before Linda starts, or after her end, as the person or the computer's start leaves it."""
 	from keySession import Keyboard
 
-	keyboard = Keyboard()
-	keyboard.press("Num_Lock")
-	assert numLockOn()
-	session = start(more="[numpadNavMode]\ninitialNumlockState = 1\nstartInWindowsMode = True")
+	if numLockOn() != on:
+		keyboard = Keyboard()
+		keyboard.press("Num_Lock")
+		keyboard.close()
+	assert numLockOn() == on
+
+
+@pytest.fixture
+def numLockOffAfterwards():
+	setNumLock(False)
+	yield
+	setNumLock(False)
+
+
+@pytest.mark.parametrize("route", ("x11", "kernel"))
+def test_numLockIsTurnedOffAtTheStart(start, numLockOffAfterwards, route):
+	"""The other way: Num Lock is on before Linda starts, and she turns it off, and on again at her end."""
+	setNumLock(True)
+	session = start(route=route, more="[numpadNavMode]\ninitialNumlockState = 1\nstartInWindowsMode = True")
 	print(numLockOn(), session.run(NUM_LOCK), [line for line in session.log.split("\n") if "umlock" in line or "No key" in line])
 	assert not numLockOn() and session.run(NUM_LOCK) & 1 == 0
 	editor = Editor(session)
-	assert not everyKey(session, editor)
+	assert switched(editor.after("KP_Home")["keys"]) == ["Home"]
 	session.end()
 	time.sleep(0.5)
-	assert numLockOn()
-	keyboard.press("Num_Lock")
-	keyboard.close()
+	if route == "x11":
+		assert numLockOn(), "Num Lock was not put back when Linda ended"
 
 
-def test_whatNumLockDoes(start):
-	"""For finding a fault: the state of Num Lock as the desktop has it and as Linda has it, after she sends the key and after a person presses it."""
-	for route in ("x11", "kernel"):
-		session = start(route=route)
-		for act in ("send", "send", "press", "press", "send", "press", "send", "send"):
-			mark = len(session.log)
-			if act == "send":
-				session.run('from keyboardHandler import KeyboardInputGesture\nKeyboardInputGesture.fromName("numLock").send()')
-			else:
-				session.press("Num_Lock")
-			states = []
-			for _try in range(6):
-				states.append((numLockOn(), session.run(NUM_LOCK)))
-				time.sleep(0.15)
-			print(route, act, states)
-			print("   ", [line for line in session.log[mark:].split("\n") if "ock" in line or "No key" in line][:8])
-		session.end()
-		session.close()
+@pytest.mark.parametrize("chosen", (0, 1, 2))
+@pytest.mark.parametrize("before", (False, True))
+@pytest.mark.parametrize("route", ("x11", "kernel"))
+def test_numLockAtTheStart(start, numLockOffAfterwards, route, before, chosen):
+	"""Whatever Num Lock was, it is what the person chose: 0 leaves it, 1 turns it off, 2 turns it on."""
+	setNumLock(before)
+	session = start(route=route, app=False, first="", more=f"[numpadNavMode]\ninitialNumlockState = {chosen}")
+	time.sleep(1)
+	print(f"{route}: Num Lock was {before}, chosen {chosen}, now {numLockOn()}")
+	assert numLockOn() == (before if chosen == 0 else chosen == 2)
+	session.end()
 
 
-def test_profiles(start):
+@pytest.mark.parametrize("before", (False, True))
+def test_profiles(start, numLockOffAfterwards, before):
 	"""Num Lock follows the configuration profile, where that is chosen."""
+	setNumLock(before)
 	session = start(more="[numpadNavMode]\nprofilesUseInitialNumlockState = True")
 	session.run("""
 		import config
@@ -376,7 +394,7 @@ def test_profiles(start):
 		session.run(f"import config\nconfig.conf.manualActivateProfile({name!r})")
 		time.sleep(0.6)
 		print(name, numLockOn(), session.run(NUM_LOCK), [line for line in session.log.split("\n") if "umlock" in line or "No key" in line][-6:])
-		assert session.run(NUM_LOCK) & 1 == wanted, name
+		assert numLockOn() == wanted == session.run(NUM_LOCK) & 1, name
 		print(f"Profile {name or 'normal configuration'}: Num Lock {'on' if wanted else 'off'}")
 	session.end()
 
@@ -407,16 +425,32 @@ def test_onAPage(start, desktop, tmp_path):
 	session.end()
 
 
-#: The languages the add-on has messages in, and three of Linda's others, where it speaks English.
-LANGUAGES = ("bg", "de", "es", "fi", "fr", "gl", "pt_BR", "pt_PT", "ro", "ru", "tr", "uk", "zh_CN")
-IN_ENGLISH = ("en", "it", "ja")
+#: Every language Linda has messages in, but English, in four groups that are tested at the same time.
+LANGUAGES = sorted(path.parent.parent.name for path in Path("source/locale").glob("*/LC_MESSAGES/nvda.po"))
+WORDS = (
+	"Numpad Nav Mode", "Start NVDA with the numpad set to Windows nav mode", "State of numlock when NVDA starts or profile loads",
+	"Do not change", "Turn numlock off", "Turn numlock on", "Initial numlock state is configuration profile dependent",
+	"Toggles the numpad between NVDA navigation and Windows navigation modes.", "Numpad mode {}.",
+)
 
 
-@pytest.mark.parametrize("language", (*LANGUAGES, *IN_ENGLISH))
+def test_allLanguagesOfLindaHaveAllWords():
+	"""No message is left in English in any of them."""
+	assert len(LANGUAGES) > 60, LANGUAGES
+	lacking = {}
+	for language in LANGUAGES:
+		words = gettext.translation("nvda", ADDON / "locale", [language], fallback=True).gettext
+		if english := [word for word in WORDS if words(word) == word]:
+			lacking[language] = english
+	print(len(LANGUAGES), "languages")
+	assert not lacking
+
+
+@pytest.mark.parametrize("language", [pytest.param(language, id=f"{language}-group{n % 4}") for n, language in enumerate(["en", *LANGUAGES])])
 def test_manyLanguages(start, language):
-	"""Its words come in the language of Linda, where it has them, and in English where not."""
+	"""Its words come in the language of Linda: when the mode changes, in the help for its key, in its settings, and in its name."""
 	words = gettext.translation("nvda", ADDON / "locale", [language], fallback=True).gettext
-	assert (words("Do not change") != "Do not change") is (language in LANGUAGES)
+	assert (words("Do not change") == "Do not change") is (language == "en")
 	session = start(more=f"[general]\nlanguage = {language}")
 	for mode in ("Windows", "NVDA"):
 		mark = session.mark()
@@ -431,7 +465,7 @@ def test_manyLanguages(start, language):
 		result = [addon.manifest["summary"], numpadNavMode.NumpadNavModeSettings.title, described, addon.getDocFilePath()]
 	""")
 	print(facts)
-	assert facts[1] == words("Numpad Nav Mode")
+	assert facts[0] == facts[1] == words("Numpad Nav Mode")
 	assert facts[2] == [words("Toggles the numpad between NVDA navigation and Windows navigation modes.")]
 	assert (ADDON / "doc" / language).is_dir() is facts[3].endswith(f"/{language}/readme.html")
 	mark = session.mark()

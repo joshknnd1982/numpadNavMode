@@ -5,9 +5,10 @@
 
   python3 linux/make_addon.py numpadNavMode-VERSION.nvda-addon OUT
 
-The first is the add-on as its own build (scons) makes it for Windows. OUT becomes the add-on's folder. The program and its
-translations are not changed. The manifest gets the line "platforms = windows, linux", which Linda needs to load an add-on, and
-every guide begins with what its words mean in Linda.
+The first is the add-on as its own build (scons) makes it for Windows. OUT becomes the add-on's folder. The program is not
+changed but for one thing: it asks _numpadNavModeNumLock.py, which comes with it, whether Num Lock is on. That file says why. The
+manifest gets the line "platforms = windows, linux", which Linda needs to load an add-on, and every guide begins with what its
+words mean in Linda.
 """
 
 import re
@@ -16,6 +17,10 @@ import zipfile
 from pathlib import Path
 
 PLATFORMS = "platforms = windows, linux"
+NUM_LOCK = Path(__file__).with_name("_numpadNavModeNumLock.py")
+ASKS = "winUser.getKeyState(winUser.VK_NUMLOCK)"
+ASKS_HERE = f"{NUM_LOCK.stem}.getState()"
+IMPORT = "import winUser  # NLM\n"
 IN_LINDA = """
 <div lang="en">
 <h2>In Linda, on Sona Linux</h2>
@@ -46,6 +51,13 @@ def guide(text, name):
 	return before + end + IN_LINDA + after
 
 
+def program(text):
+	"""The program asks for Num Lock in three places: at the start, at the end, and before it changes it."""
+	if (text.count(ASKS), text.count(IMPORT)) != (3, 1):
+		sys.exit(f"The program does not have {ASKS} three times and its import once. Look at how it asks for Num Lock now.")
+	return text.replace(ASKS, ASKS_HERE).replace(IMPORT, f"{IMPORT}from globalPlugins import {NUM_LOCK.stem}\n")
+
+
 def change(path, how, *more):
 	path.write_text(how(path.read_text(encoding="utf-8"), *more), encoding="utf-8", newline="\n")
 
@@ -54,6 +66,8 @@ def make(bundle, out):
 	with zipfile.ZipFile(bundle) as archive:
 		archive.extractall(out)
 	change(out / "manifest.ini", manifest)
+	change(out / "globalPlugins" / "numpadNavMode.py", program)
+	(out / "globalPlugins" / NUM_LOCK.name).write_bytes(NUM_LOCK.read_bytes())
 	guides = sorted((out / "doc").glob("*/readme.html"))
 	if out / "doc" / "en" / "readme.html" not in guides:
 		sys.exit("The add-on has no English guide.")

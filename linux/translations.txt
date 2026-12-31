@@ -1,0 +1,847 @@
+# The messages of Numpad Nav Mode that its authors have no translation of yet.
+#
+# Claude, an AI, wrote these for Josh Kennedy on December 31, 2026, with the words that Linda's own translations use for the
+# numpad, Num Lock and the profiles. No native speaker has checked them. If something is wrong or sounds strange, please correct
+# it here. A translation of the authors always comes first: linux/fill_translations.py puts these only where theirs is empty.
+#
+# Each language has twelve lines, in the order of the first part, [en]. A line with only a - is left to the authors.
+
+[en]
+Numpad Nav Mode
+Start NVDA with the numpad set to Windows nav mode
+State of numlock when NVDA starts or profile loads
+Do not change
+Turn numlock off
+Turn numlock on
+Initial numlock state is configuration profile dependent
+Toggles the numpad between NVDA navigation and Windows navigation modes.
+Numpad mode {}.
+Allows switching the numpad between NVDA navigation mode, and Windows navigation mode.
+Especially useful if migrating from Jaws; or for laptop users preferring laptop mode, but who have a numpad and want to use it for arrow keys, etc.
+The add-on also gives control of numlock state when starting NVDA or changing profiles.
+
+[af_ZA]
+Navigasiemodus van die numeriese blok
+Begin NVDA met die numeriese blok in Windows-navigasiemodus
+Toestand van Num Lock wanneer NVDA begin of 'n profiel laai
+Moenie verander nie
+Skakel Num Lock af
+Skakel Num Lock aan
+Aanvanklike toestand van Num Lock hang van die konfigurasieprofiel af
+Wissel die numeriese blok tussen NVDA-navigasie en Windows-navigasie.
+Numeriese blok: {}.
+Laat jou toe om die numeriese blok tussen NVDA-navigasie en Windows-navigasie te wissel.
+Veral nuttig as jy van Jaws af oorskakel, of as jy die skootrekenaaruitleg verkies maar 'n numeriese blok het en dit vir pyltjiesleutels en so meer wil gebruik.
+Die byvoeging beheer ook die toestand van Num Lock wanneer NVDA begin of die profiel verander.
+
+[am]
+የቁጥር ሰሌዳ የአሰሳ ሁኔታ
+NVDA ሲጀምር የቁጥር ሰሌዳውን በWindows የአሰሳ ሁኔታ አድርግ
+NVDA ሲጀምር ወይም መገለጫ ሲጫን የቁጥር ቆላፊው ሁኔታ
+አትቀይር
+የቁጥር ቆላፊውን አጥፋ
+የቁጥር ቆላፊውን አብራ
+የቁጥር ቆላፊው የመጀመሪያ ሁኔታ በውቅር መገለጫው ይወሰናል
+የቁጥር ሰሌዳውን በNVDA አሰሳ እና በWindows አሰሳ መካከል ይቀያይራል።
+የቁጥር ሰሌዳ ሁኔታ {}።
+የቁጥር ሰሌዳውን በNVDA የአሰሳ ሁኔታ እና በWindows የአሰሳ ሁኔታ መካከል ለመቀያየር ያስችላል።
+በተለይ ከJaws ለሚመጡ፣ ወይም የላፕቶፕ አቀማመጥን ለሚመርጡ ነገር ግን የቁጥር ሰሌዳ ኖሯቸው ለቀስት ቁልፎችና ለመሳሰሉት ሊጠቀሙበት ለሚፈልጉ ይጠቅማል።
+ተጨማሪው NVDA ሲጀምር ወይም መገለጫ ሲቀየር የቁጥር ቆላፊውን ሁኔታም ይቆጣጠራል።
+
+[an]
+Modo de navegación d'o teclau numerico
+Encetar NVDA con o teclau numerico en modo de navegación de Windows
+Estau d'o bloqueyo numerico quan NVDA s'enceta u se carga un perfil
+No cambiar
+Desactivar o bloqueyo numerico
+Activar o bloqueyo numerico
+L'estau inicial d'o bloqueyo numerico depende d'o perfil de configuración
+Cambia o teclau numerico entre a navegación de NVDA y a navegación de Windows.
+Modo d'o teclau numerico: {}.
+Permite cambiar o teclau numerico entre o modo de navegación de NVDA y o modo de navegación de Windows.
+Ye util sobretot si vienes de Jaws, u si prefieres a disposición de portatil pero tiens teclau numerico y quiers fer-lo servir como teclas de flechas y atras.
+O complemento tamién controla l'estau d'o bloqueyo numerico en encetar NVDA u en cambiar de perfil.
+
+[ar]
+وضع التنقل باللوحة الرقمية
+بدء تشغيل NVDA واللوحة الرقمية في وضع تنقل Windows
+حالة قفل اللوحة الرقمية عند بدء تشغيل NVDA أو تحميل ملف الإعدادات
+بدون تغيير
+إيقاف قفل اللوحة الرقمية
+تشغيل قفل اللوحة الرقمية
+الحالة الأولية لقفل اللوحة الرقمية تتبع ملف الإعدادات
+التبديل بين استخدام اللوحة الرقمية لتنقل NVDA ولتنقل Windows.
+وضع اللوحة الرقمية {}.
+تتيح التبديل بين استخدام اللوحة الرقمية في وضع تنقل NVDA وفي وضع تنقل Windows.
+مفيدة خصوصا لمن ينتقل من Jaws، أو لمن يفضل تخطيط الحاسوب المحمول ولديه لوحة رقمية ويريد استخدامها كمفاتيح أسهم ونحوها.
+تتحكم الإضافة أيضا في حالة قفل اللوحة الرقمية عند بدء تشغيل NVDA أو تغيير ملف الإعدادات.
+
+[bn]
+নামপ্যাড নেভিগেশন মোড
+নামপ্যাডকে Windows নেভিগেশন মোডে রেখে NVDA চালু করুন
+NVDA চালু হলে বা প্রোফাইল লোড হলে নাম লকের অবস্থা
+পরিবর্তন করবেন না
+নাম লক বন্ধ করুন
+নাম লক চালু করুন
+নাম লকের প্রাথমিক অবস্থা কনফিগারেশন প্রোফাইলের উপর নির্ভর করে
+নামপ্যাডকে NVDA নেভিগেশন ও Windows নেভিগেশনের মধ্যে বদলায়।
+নামপ্যাড মোড {}।
+নামপ্যাডকে NVDA নেভিগেশন মোড ও Windows নেভিগেশন মোডের মধ্যে বদলাতে দেয়।
+বিশেষ করে যাঁরা Jaws থেকে আসছেন, অথবা যাঁরা ল্যাপটপ বিন্যাস পছন্দ করেন কিন্তু নামপ্যাড আছে এবং সেটি তীর চিহ্নের কী ইত্যাদি হিসেবে ব্যবহার করতে চান, তাঁদের জন্য উপযোগী।
+এই অ্যাড-অন NVDA চালু হলে বা প্রোফাইল বদলালে নাম লকের অবস্থাও নিয়ন্ত্রণ করে।
+
+[bs]
+Način navigacije numeričke tastature
+Pokreni NVDA sa numeričkom tastaturom u Windows načinu navigacije
+Stanje Num Locka kada se NVDA pokrene ili se učita profil
+Ne mijenjaj
+Isključi Num Lock
+Uključi Num Lock
+Početno stanje Num Locka zavisi od profila konfiguracije
+Prebacuje numeričku tastaturu između NVDA navigacije i Windows navigacije.
+Način numeričke tastature: {}.
+Omogućava prebacivanje numeričke tastature između NVDA načina navigacije i Windows načina navigacije.
+Posebno korisno ako prelazite sa Jaws-a, ili ako više volite raspored za laptop, ali imate numeričku tastaturu i želite je koristiti za strelice i slično.
+Dodatak također upravlja stanjem Num Locka pri pokretanju NVDA ili promjeni profila.
+
+[ca]
+Mode de navegació del teclat numèric
+Inicia NVDA amb el teclat numèric en mode de navegació de Windows
+Estat del bloqueig numèric quan s'inicia NVDA o es carrega un perfil
+No el canviïs
+Desactiva el bloqueig numèric
+Activa el bloqueig numèric
+L'estat inicial del bloqueig numèric depèn del perfil de configuració
+Commuta el teclat numèric entre la navegació d'NVDA i la navegació de Windows.
+Mode del teclat numèric: {}.
+Permet commutar el teclat numèric entre el mode de navegació d'NVDA i el mode de navegació de Windows.
+És especialment útil si veniu de Jaws, o si preferiu la disposició de portàtil però teniu teclat numèric i el voleu fer servir com a fletxes, etc.
+El complement també controla l'estat del bloqueig numèric quan s'inicia NVDA o es canvia de perfil.
+
+[ckb]
+دۆخی گەڕانی نەمپاد
+دەستپێکردنی NVDA کاتێک نەمپاد لە دۆخی گەڕانی Windows دایە
+باری نەم لۆک کاتێک NVDA دەستپێدەکات یان پڕۆفایل بار دەبێت
+مەیگۆڕە
+نەم لۆک بکوژێنەوە
+نەم لۆک هەڵبکە
+باری سەرەتایی نەم لۆک بەپێی پڕۆفایلی شێوەپێدانە
+نەمپاد لە نێوان گەڕانی NVDA و گەڕانی Windows دەگۆڕێت.
+دۆخی نەمپاد {}.
+ڕێگە دەدات نەمپاد لە نێوان دۆخی گەڕانی NVDA و دۆخی گەڕانی Windows بگۆڕیت.
+بەتایبەتی بەسوودە ئەگەر لە Jaws ـەوە هاتوویت، یان ئەگەر شێوازی لاپتۆپت پێ باشترە بەڵام نەمپادت هەیە و دەتەوێت وەک کلیلی تیرەکان و هتد بەکاری بهێنیت.
+زیادکراوەکە باری نەم لۆکیش کۆنترۆڵ دەکات کاتێک NVDA دەستپێدەکات یان پڕۆفایل دەگۆڕدرێت.
+
+[cs]
+Režim navigace numerické klávesnice
+Spustit NVDA s numerickou klávesnicí v režimu navigace Windows
+Stav Num Lock při spuštění NVDA nebo načtení profilu
+Neměnit
+Vypnout Num Lock
+Zapnout Num Lock
+Počáteční stav Num Lock závisí na konfiguračním profilu
+Přepíná numerickou klávesnici mezi navigací NVDA a navigací Windows.
+Režim numerické klávesnice: {}.
+Umožňuje přepínat numerickou klávesnici mezi režimem navigace NVDA a režimem navigace Windows.
+Hodí se zejména při přechodu z programu Jaws, nebo pokud dáváte přednost rozložení laptop, ale máte numerickou klávesnici a chcete ji používat jako šipky a podobně.
+Doplněk také ovládá stav Num Lock při spuštění NVDA nebo změně profilu.
+
+[da]
+Navigationstilstand for det numeriske tastatur
+Start NVDA med det numeriske tastatur i Windows-navigationstilstand
+Tilstand for Num Lock, når NVDA starter, eller en profil indlæses
+Skift ikke
+Slå Num Lock fra
+Slå Num Lock til
+Num Locks starttilstand afhænger af indstillingsprofilen
+Skifter det numeriske tastatur mellem NVDA-navigation og Windows-navigation.
+Numerisk tastatur: {}.
+Gør det muligt at skifte det numeriske tastatur mellem NVDA-navigation og Windows-navigation.
+Især nyttigt, hvis du kommer fra Jaws, eller hvis du foretrækker tastaturlayoutet til bærbar, men har et numerisk tastatur og vil bruge det til piletaster osv.
+Tilføjelsen styrer også Num Lock, når NVDA starter, eller profilen skifter.
+
+[de]
+-
+-
+-
+-
+-
+-
+-
+-
+-
+Schaltet den Nummernblock zwischen dem Navigationsmodus von NVDA und dem Navigationsmodus von Windows um.
+Besonders nützlich beim Umstieg von Jaws, oder wenn Sie das Laptop-Tastaturschema bevorzugen, aber einen Nummernblock haben und ihn für Pfeiltasten usw. verwenden möchten.
+Die Erweiterung steuert außerdem den Zustand des Nummernblocks beim Starten von NVDA oder beim Wechseln des Profils.
+
+[de_CH]
+Navigationsmodus für den Nummernblock
+NVDA mit dem Nummernblock im Windows-Navigationsmodus starten
+Zustand von Num Lock beim Starten von NVDA oder beim Laden eines Profils
+Nicht ändern
+Num Lock ausschalten
+Num Lock einschalten
+Der anfängliche Zustand von Num Lock hängt vom Konfigurationsprofil ab
+Schaltet den Nummernblock zwischen der Navigation von NVDA und der von Windows um.
+Modus des Nummernblocks: {}.
+Schaltet den Nummernblock zwischen dem Navigationsmodus von NVDA und dem Navigationsmodus von Windows um.
+Besonders nützlich beim Umstieg von Jaws, oder wenn Sie das Laptop-Tastaturschema bevorzugen, aber einen Nummernblock haben und ihn für Pfeiltasten usw. verwenden möchten.
+Die Erweiterung steuert ausserdem den Zustand von Num Lock beim Starten von NVDA oder beim Wechseln des Profils.
+
+[el]
+Λειτουργία πλοήγησης αριθμητικού πληκτρολογίου
+Εκκίνηση του NVDA με το αριθμητικό πληκτρολόγιο σε λειτουργία πλοήγησης των Windows
+Κατάσταση του Num Lock κατά την εκκίνηση του NVDA ή τη φόρτωση προφίλ
+Καμία αλλαγή
+Απενεργοποίηση του Num Lock
+Ενεργοποίηση του Num Lock
+Η αρχική κατάσταση του Num Lock εξαρτάται από το προφίλ διαμόρφωσης
+Εναλλάσσει το αριθμητικό πληκτρολόγιο μεταξύ πλοήγησης του NVDA και πλοήγησης των Windows.
+Λειτουργία αριθμητικού πληκτρολογίου: {}.
+Επιτρέπει την εναλλαγή του αριθμητικού πληκτρολογίου μεταξύ της λειτουργίας πλοήγησης του NVDA και της λειτουργίας πλοήγησης των Windows.
+Ιδιαίτερα χρήσιμο αν έρχεστε από το Jaws, ή αν προτιμάτε τη διάταξη φορητού υπολογιστή αλλά έχετε αριθμητικό πληκτρολόγιο και θέλετε να το χρησιμοποιείτε για τα βέλη κ.λπ.
+Το πρόσθετο ελέγχει επίσης την κατάσταση του Num Lock κατά την εκκίνηση του NVDA ή την αλλαγή προφίλ.
+
+[es]
+Modo de navegación del bloque numérico
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[es_CO]
+Modo de navegación del teclado numérico
+Iniciar NVDA con el teclado numérico en modo de navegación de Windows
+Estado del bloqueo numérico cuando arranque NVDA o se cargue un perfil
+No cambiar
+Desactivar el bloqueo numérico
+Activar el bloqueo numérico
+El estado inicial del bloqueo numérico depende del perfil de configuración
+Cambia el teclado numérico entre la navegación de NVDA y la navegación de Windows.
+Modo del teclado numérico: {}.
+Permite cambiar el teclado numérico entre el modo de navegación de NVDA y el modo de navegación de Windows.
+Es útil sobre todo si viene de Jaws, o si prefiere la disposición de portátil pero tiene teclado numérico y quiere usarlo para las flechas, etc.
+El complemento también controla el estado del bloqueo numérico al iniciar NVDA o al cambiar de perfil.
+
+[et]
+Numbriklahvistiku navigeerimisrežiim
+Käivita NVDA nii, et numbriklahvistik on Windowsi navigeerimisrežiimis
+Num Locki olek NVDA käivitumisel või profiili laadimisel
+Ära muuda
+Lülita Num Lock välja
+Lülita Num Lock sisse
+Num Locki algolek sõltub konfiguratsiooniprofiilist
+Lülitab numbriklahvistiku NVDA navigeerimise ja Windowsi navigeerimise vahel ümber.
+Numbriklahvistiku režiim: {}.
+Võimaldab lülitada numbriklahvistikku NVDA navigeerimisrežiimi ja Windowsi navigeerimisrežiimi vahel.
+Eriti kasulik, kui tulete Jawsilt üle või kui eelistate sülearvuti klahvipaigutust, kuid teil on numbriklahvistik ja soovite seda kasutada nooleklahvidena jne.
+Lisandmoodul juhib ka Num Locki olekut NVDA käivitamisel või profiili vahetamisel.
+
+[fa]
+حالت پیمایش صفحه کلید اعداد
+شروع NVDA با صفحه کلید اعداد در حالت پیمایش Windows
+وضعیت numlock هنگام شروع NVDA یا بارگذاری پروفایل
+تغییر نده
+خاموش کردن numlock
+روشن کردن numlock
+وضعیت اولیه numlock به پروفایل پیکربندی بستگی دارد
+صفحه کلید اعداد را بین پیمایش NVDA و پیمایش Windows جابجا می‌کند.
+حالت صفحه کلید اعداد: {}.
+امکان جابجایی صفحه کلید اعداد بین حالت پیمایش NVDA و حالت پیمایش Windows را می‌دهد.
+به‌ویژه برای کسانی مفید است که از Jaws می‌آیند، یا چیدمان لپ‌تاپ را ترجیح می‌دهند ولی صفحه کلید اعداد دارند و می‌خواهند از آن برای کلیدهای جهت‌نما و مانند آن استفاده کنند.
+این افزونه وضعیت numlock را نیز هنگام شروع NVDA یا تغییر پروفایل کنترل می‌کند.
+
+[fr]
+Mode de navigation du pavé numérique
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[ga]
+Mód nascleanúna an uimhircheap
+Tosaigh NVDA agus an uimhircheap i mód nascleanúna Windows
+Staid an uimhirghlais nuair a thosaíonn NVDA nó nuair a lódáiltear próifíl
+Ná hathraigh
+Múch an uimhirghlas
+Cuir an uimhirghlas ar siúl
+Braitheann staid tosaigh an uimhirghlais ar an bpróifíl chumraíochta
+Athraíonn sé an uimhircheap idir nascleanúint NVDA agus nascleanúint Windows.
+Mód an uimhircheap: {}.
+Ligeann sé duit an uimhircheap a athrú idir mód nascleanúna NVDA agus mód nascleanúna Windows.
+Tá sé an-úsáideach má tá tú ag teacht ó Jaws, nó más fearr leat leagan amach an ríomhaire glúine ach go bhfuil uimhircheap agat agus gur mian leat é a úsáid mar shaigheadeochracha agus mar sin de.
+Rialaíonn an breiseán staid an uimhirghlais freisin nuair a thosaíonn NVDA nó nuair a athraítear próifíl.
+
+[gl]
+Modo de navegación do bloque numérico
+-
+-
+-
+-
+-
+-
+-
+-
+Permite cambiar o bloque numérico entre o modo de navegación de NVDA e o modo de navegación de Windows.
+É especialmente útil se vén de Jaws, ou se prefire a disposición de portátil pero ten bloque numérico e quere usalo para as frechas, etc.
+O complemento tamén controla o estado do bloqueo numérico ao iniciar NVDA ou ao cambiar de perfil.
+
+[he]
+מצב ניווט של מקלדת המספרים
+הפעל את NVDA כשמקלדת המספרים במצב ניווט של Windows
+מצב Num Lock בעת הפעלת NVDA או טעינת פרופיל
+ללא שינוי
+כבה את Num Lock
+הפעל את Num Lock
+המצב ההתחלתי של Num Lock תלוי בפרופיל ההגדרות
+מחליף את מקלדת המספרים בין ניווט של NVDA לניווט של Windows.
+מצב מקלדת המספרים: {}.
+מאפשר להחליף את מקלדת המספרים בין מצב ניווט של NVDA למצב ניווט של Windows.
+שימושי במיוחד למי שעובר מ-Jaws, או למי שמעדיף את פריסת המחשב הנייד אך יש לו מקלדת מספרים וברצונו להשתמש בה כמקשי חיצים וכדומה.
+התוסף גם שולט במצב Num Lock בעת הפעלת NVDA או החלפת פרופיל.
+
+[hi]
+नंबर पैड नेविगेशन मोड
+NVDA को नंबर पैड के Windows नेविगेशन मोड में शुरू करें
+NVDA शुरू होने या प्रोफ़ाइल लोड होने पर नंबर लॉक की स्थिति
+न बदलें
+नंबर लॉक बंद करें
+नंबर लॉक चालू करें
+नंबर लॉक की आरंभिक स्थिति कॉन्फ़िगरेशन प्रोफ़ाइल पर निर्भर है
+नंबर पैड को NVDA नेविगेशन और Windows नेविगेशन के बीच बदलता है।
+नंबर पैड मोड {}।
+नंबर पैड को NVDA नेविगेशन मोड और Windows नेविगेशन मोड के बीच बदलने देता है।
+यह विशेष रूप से उनके लिए उपयोगी है जो Jaws से आ रहे हैं, या जिन्हें लैपटॉप लेआउट पसंद है पर जिनके पास नंबर पैड है और वे उसे तीर कुंजियों आदि के लिए उपयोग करना चाहते हैं।
+यह ऐड-ऑन NVDA शुरू होने या प्रोफ़ाइल बदलने पर नंबर लॉक की स्थिति भी नियंत्रित करता है।
+
+[hr]
+Modus navigacije numeričke tipkovnice
+Pokreni NVDA s numeričkom tipkovnicom u Windows modusu navigacije
+Stanje Num Locka kad se NVDA pokrene ili se učita profil
+Ne mijenjaj
+Isključi Num Lock
+Uključi Num Lock
+Početno stanje Num Locka ovisi o konfiguracijskom profilu
+Prebacuje numeričku tipkovnicu između NVDA navigacije i Windows navigacije.
+Modus numeričke tipkovnice: {}.
+Omogućuje prebacivanje numeričke tipkovnice između NVDA modusa navigacije i Windows modusa navigacije.
+Posebno je korisno ako prelazite s Jawsa, ili ako više volite raspored za prijenosna računala, ali imate numeričku tipkovnicu i želite je koristiti za strelice i slično.
+Dodatak također upravlja stanjem Num Locka pri pokretanju NVDA ili promjeni profila.
+
+[hu]
+Számbillentyűzet navigációs mód
+Az NVDA indítása a számbillentyűzet Windows navigációs módjával
+A Num Lock állapota az NVDA indulásakor vagy profil betöltésekor
+Ne változzon
+A Num Lock kikapcsolása
+A Num Lock bekapcsolása
+A Num Lock kezdeti állapota a konfigurációs profiltól függ
+Átkapcsolja a számbillentyűzetet az NVDA navigációja és a Windows navigációja között.
+Számbillentyűzet mód: {}.
+Lehetővé teszi a számbillentyűzet átkapcsolását az NVDA navigációs módja és a Windows navigációs módja között.
+Különösen hasznos, ha a Jaws programról vált, vagy ha a laptop kiosztást részesíti előnyben, de van számbillentyűzete, és azt nyílbillentyűként stb. szeretné használni.
+A bővítmény a Num Lock állapotát is kezeli az NVDA indulásakor vagy profilváltáskor.
+
+[id]
+Mode Navigasi Numpad
+Mulai NVDA dengan numpad dalam mode navigasi Windows
+Keadaan Num Lock saat NVDA dimulai atau profil dimuat
+Jangan ubah
+Matikan Num Lock
+Nyalakan Num Lock
+Keadaan awal Num Lock bergantung pada profil konfigurasi
+Mengalihkan numpad antara navigasi NVDA dan navigasi Windows.
+Mode numpad {}.
+Memungkinkan pengalihan numpad antara mode navigasi NVDA dan mode navigasi Windows.
+Sangat berguna jika Anda beralih dari Jaws, atau jika Anda lebih suka tata letak laptop tetapi memiliki numpad dan ingin memakainya sebagai tombol panah, dan sebagainya.
+Pengaya ini juga mengatur keadaan Num Lock saat NVDA dimulai atau profil diganti.
+
+[is]
+Leiðsagnarhamur talnaborðs
+Ræsa NVDA með talnaborðið í leiðsagnarham Windows
+Staða talnaborðsláss þegar NVDA ræsist eða snið er hlaðið
+Ekki breyta
+Slökkva á talnaborðslás
+Kveikja á talnaborðslás
+Upphafsstaða talnaborðsláss fer eftir stillingasniði
+Skiptir talnaborðinu á milli leiðsagnar NVDA og leiðsagnar Windows.
+Hamur talnaborðs: {}.
+Gerir kleift að skipta talnaborðinu á milli leiðsagnarhams NVDA og leiðsagnarhams Windows.
+Sérstaklega gagnlegt ef þú kemur frá Jaws, eða ef þú kýst fartölvuskipanina en ert með talnaborð og vilt nota það fyrir örvalykla o.s.frv.
+Viðbótin stýrir líka stöðu talnaborðsláss þegar NVDA ræsist eða skipt er um snið.
+
+[it]
+Modalità di navigazione del tastierino numerico
+Avvia NVDA con il tastierino numerico in modalità di navigazione Windows
+Stato del Num Lock all'avvio di NVDA o al caricamento di un profilo
+Non modificare
+Disattiva il Num Lock
+Attiva il Num Lock
+Lo stato iniziale del Num Lock dipende dal profilo di configurazione
+Commuta il tastierino numerico tra la navigazione di NVDA e la navigazione di Windows.
+Modalità tastierino numerico: {}.
+Permette di commutare il tastierino numerico tra la modalità di navigazione di NVDA e quella di Windows.
+Utile soprattutto se si proviene da Jaws, o se si preferisce il layout laptop ma si ha un tastierino numerico e lo si vuole usare per le frecce, ecc.
+Il componente aggiuntivo controlla anche lo stato del Num Lock all'avvio di NVDA o al cambio di profilo.
+
+[ja]
+テンキーナビゲーションモード
+テンキーをWindowsナビゲーションモードにしてNVDAを起動
+NVDA起動時またはプロファイル読み込み時のナムロックの状態
+変更しない
+ナムロックをオフにする
+ナムロックをオンにする
+ナムロックの初期状態を設定プロファイルごとに変える
+テンキーをNVDAナビゲーションモードとWindowsナビゲーションモードの間で切り替えます。
+テンキーモード {}。
+テンキーをNVDAナビゲーションモードとWindowsナビゲーションモードの間で切り替えられるようにします。
+Jawsから移行した方や、ラップトップ配列を好むもののテンキーがあり、それを矢印キーなどとして使いたい方に特に便利です。
+NVDAの起動時やプロファイルの切り替え時のナムロックの状態も制御できます。
+
+[ka]
+ციფრული ბლოკის ნავიგაციის რეჟიმი
+NVDA-ს გაშვება ციფრული ბლოკით Windows-ის ნავიგაციის რეჟიმში
+Num Lock-ის მდგომარეობა NVDA-ს გაშვებისას ან პროფილის ჩატვირთვისას
+არ შეიცვალოს
+Num Lock-ის გამორთვა
+Num Lock-ის ჩართვა
+Num Lock-ის საწყისი მდგომარეობა დამოკიდებულია კონფიგურაციის პროფილზე
+გადართავს ციფრულ ბლოკს NVDA-ს ნავიგაციასა და Windows-ის ნავიგაციას შორის.
+ციფრული ბლოკის რეჟიმი: {}.
+საშუალებას გაძლევთ გადართოთ ციფრული ბლოკი NVDA-ს ნავიგაციის რეჟიმსა და Windows-ის ნავიგაციის რეჟიმს შორის.
+განსაკუთრებით სასარგებლოა Jaws-იდან გადმოსვლისას, ან თუ ლეპტოპის განლაგებას ანიჭებთ უპირატესობას, მაგრამ გაქვთ ციფრული ბლოკი და გსურთ მისი გამოყენება ისრებად და ა.შ.
+დამატება ასევე მართავს Num Lock-ის მდგომარეობას NVDA-ს გაშვებისას ან პროფილის შეცვლისას.
+
+[km]
+ម៉ូដរុករកនៃក្តារលេខ
+ចាប់ផ្តើម NVDA ដោយដាក់ក្តារលេខក្នុងម៉ូដរុករក Windows
+ស្ថានភាពចាក់សោលេខ ពេល NVDA ចាប់ផ្តើម ឬពេលផ្ទុកប្រវត្តិការកំណត់
+កុំប្តូរ
+បិទចាក់សោលេខ
+បើកចាក់សោលេខ
+ស្ថានភាពដំបូងនៃចាក់សោលេខ អាស្រ័យលើប្រវត្តិការកំណត់
+ប្តូរក្តារលេខរវាងការរុករក NVDA និងការរុករក Windows។
+ម៉ូដក្តារលេខ {}។
+អនុញ្ញាតឱ្យប្តូរក្តារលេខរវាងម៉ូដរុករក NVDA និងម៉ូដរុករក Windows។
+មានប្រយោជន៍ជាពិសេសបើអ្នកប្តូរមកពី Jaws ឬបើអ្នកចូលចិត្តប្លង់កុំព្យូទ័រយួរដៃ ប៉ុន្តែមានក្តារលេខ ហើយចង់ប្រើវាជាគ្រាប់ចុចព្រួញជាដើម។
+កម្មវិធីបន្ថែមនេះក៏គ្រប់គ្រងស្ថានភាពចាក់សោលេខ ពេលចាប់ផ្តើម NVDA ឬពេលប្តូរប្រវត្តិការកំណត់ផងដែរ។
+
+[kmr]
+Moda gerê ya hejmardankê
+NVDA bi hejmardanka di moda gerê ya Windowsê de dest pê bike
+Rewşa mifteya hejmaran dema NVDA dest pê dike an profîl tê barkirin
+Neguherîne
+Mifteya hejmaran bigire
+Mifteya hejmaran veke
+Rewşa destpêkê ya mifteya hejmaran bi profîla veavakirinê ve girêdayî ye
+Hejmardankê di navbera gera NVDA û gera Windowsê de diguherîne.
+Moda hejmardankê {}.
+Dihêle ku hejmardank di navbera moda gerê ya NVDA û moda gerê ya Windowsê de were guhertin.
+Bi taybetî bikêrhatî ye heke tu ji Jaws tê, an jî heke tu rêzkirina laptopê tercîh dikî lê hejmardanka te heye û tu dixwazî wê ji bo bişkokên tîran û hwd. bi kar bînî.
+Pêvek rewşa mifteya hejmaran jî kontrol dike dema NVDA dest pê dike an profîl tê guhertin.
+
+[kn]
+ಅಂಕಿ ಒತ್ತುಗೆಯ ಸಂಚರಣೆ ವಿಧಾನ
+ಅಂಕಿ ಒತ್ತುಗೆಯನ್ನು Windows ಸಂಚರಣೆ ವಿಧಾನದಲ್ಲಿ ಇಟ್ಟು NVDA ಪ್ರಾರಂಭಿಸಿ
+NVDA ಪ್ರಾರಂಭವಾದಾಗ ಅಥವಾ ಪ್ರೊಫೈಲ್ ಲೋಡ್ ಆದಾಗ ನಮ್ ಲಾಕ್ ಸ್ಥಿತಿ
+ಬದಲಾಯಿಸಬೇಡಿ
+ನಮ್ ಲಾಕ್ ಆಫ್ ಮಾಡಿ
+ನಮ್ ಲಾಕ್ ಆನ್ ಮಾಡಿ
+ನಮ್ ಲಾಕ್‌ನ ಆರಂಭಿಕ ಸ್ಥಿತಿ ಸಂರಚನೆ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಅವಲಂಬಿಸಿದೆ
+ಅಂಕಿ ಒತ್ತುಗೆಯನ್ನು NVDA ಸಂಚರಣೆ ಮತ್ತು Windows ಸಂಚರಣೆ ನಡುವೆ ಬದಲಾಯಿಸುತ್ತದೆ.
+ಅಂಕಿ ಒತ್ತುಗೆ ವಿಧಾನ {}.
+ಅಂಕಿ ಒತ್ತುಗೆಯನ್ನು NVDA ಸಂಚರಣೆ ವಿಧಾನ ಮತ್ತು Windows ಸಂಚರಣೆ ವಿಧಾನದ ನಡುವೆ ಬದಲಾಯಿಸಲು ಅನುವು ಮಾಡುತ್ತದೆ.
+ವಿಶೇಷವಾಗಿ Jaws ನಿಂದ ಬರುವವರಿಗೆ, ಅಥವಾ ಲ್ಯಾಪ್‌ಟಾಪ್ ವಿನ್ಯಾಸವನ್ನು ಇಷ್ಟಪಡುವ ಆದರೆ ಅಂಕಿ ಒತ್ತುಗೆ ಇದ್ದು ಅದನ್ನು ಬಾಣದ ಕೀಲಿಗಳು ಮುಂತಾದವುಗಳಿಗೆ ಬಳಸಲು ಬಯಸುವವರಿಗೆ ಉಪಯುಕ್ತ.
+NVDA ಪ್ರಾರಂಭವಾದಾಗ ಅಥವಾ ಪ್ರೊಫೈಲ್ ಬದಲಾದಾಗ ನಮ್ ಲಾಕ್ ಸ್ಥಿತಿಯನ್ನೂ ಈ ಆಡ್-ಆನ್ ನಿಯಂತ್ರಿಸುತ್ತದೆ.
+
+[ko]
+키패드 탐색 모드
+키패드를 Windows 탐색 모드로 하여 NVDA 시작
+NVDA 시작 또는 프로필 로드 시 넘락 상태
+변경 안 함
+넘락 끄기
+넘락 켜기
+넘락 초기 상태를 환경 설정 프로필별로 적용
+키패드를 NVDA 탐색 모드와 Windows 탐색 모드 간에 전환합니다.
+키패드 모드 {}.
+키패드를 NVDA 탐색 모드와 Windows 탐색 모드 간에 전환할 수 있게 합니다.
+Jaws에서 옮겨 온 사용자나, 랩톱 배열을 선호하지만 키패드가 있어 이를 화살표 키 등으로 쓰고 싶은 사용자에게 특히 유용합니다.
+NVDA를 시작하거나 프로필을 바꿀 때의 넘락 상태도 조절할 수 있습니다.
+
+[ky]
+Цифралык бөлүмдүн навигация режими
+NVDA'ны цифралык бөлүм Windows навигация режиминде турганда баштоо
+NVDA башталганда же профиль жүктөлгөндө Num Lock абалы
+Өзгөртпөө
+Num Lock'ту өчүрүү
+Num Lock'ту күйгүзүү
+Num Lock'тун баштапкы абалы конфигурация профилине жараша болот
+Цифралык бөлүмдү NVDA навигациясы менен Windows навигациясынын ортосунда которот.
+Цифралык бөлүмдүн режими: {}.
+Цифралык бөлүмдү NVDA навигация режими менен Windows навигация режиминин ортосунда которууга мүмкүндүк берет.
+Айрыкча Jaws'тан өткөндөр үчүн, же ноутбук жайгашуусун жактырып, бирок цифралык бөлүмү бар жана аны жебе баскычтары катары ж.б. колдонгусу келгендер үчүн пайдалуу.
+Кошумча NVDA башталганда же профиль алмашканда Num Lock абалын да башкарат.
+
+[lt]
+Skaitmenų srities naršymo veiksena
+Paleisti NVDA, kai skaitmenų sritis veikia Windows naršymo veiksena
+Num Lock būsena paleidžiant NVDA arba įkeliant profilį
+Nekeisti
+Išjungti Num Lock
+Įjungti Num Lock
+Pradinė Num Lock būsena priklauso nuo konfigūracijos profilio
+Perjungia skaitmenų sritį tarp NVDA naršymo ir Windows naršymo.
+Skaitmenų srities veiksena: {}.
+Leidžia perjungti skaitmenų sritį tarp NVDA naršymo veiksenos ir Windows naršymo veiksenos.
+Ypač naudinga, jei pereinate iš Jaws arba jei jums labiau patinka nešiojamojo kompiuterio išdėstymas, bet turite skaitmenų sritį ir norite ja naudotis kaip rodyklių klavišais ir pan.
+Priedas taip pat valdo Num Lock būseną paleidžiant NVDA arba keičiant profilį.
+
+[mk]
+Режим за навигација на нумеричката тастатура
+Стартувај го NVDA со нумеричката тастатура во режим за навигација на Windows
+Состојба на Num Lock кога се стартува NVDA или се вчитува профил
+Не менувај
+Исклучи го Num Lock
+Вклучи го Num Lock
+Почетната состојба на Num Lock зависи од профилот за конфигурација
+Ја префрла нумеричката тастатура меѓу навигација на NVDA и навигација на Windows.
+Режим на нумеричката тастатура: {}.
+Овозможува префрлање на нумеричката тастатура меѓу режимот за навигација на NVDA и режимот за навигација на Windows.
+Особено корисно ако преминувате од Jaws, или ако повеќе го сакате распоредот за лаптоп, но имате нумеричка тастатура и сакате да ја користите за стрелките и слично.
+Додатокот управува и со состојбата на Num Lock кога се стартува NVDA или се менува профилот.
+
+[mn]
+Тооны самбарын навигацийн горим
+NVDA-г тооны самбар Windows навигацийн горимд байхаар эхлүүлэх
+NVDA эхлэх эсвэл профайл ачаалах үеийн Num Lock-ийн төлөв
+Өөрчлөхгүй
+Num Lock-ийг унтраах
+Num Lock-ийг асаах
+Num Lock-ийн анхны төлөв тохиргооны профайлаас хамаарна
+Тооны самбарыг NVDA навигаци ба Windows навигацийн хооронд сэлгэнэ.
+Тооны самбарын горим: {}.
+Тооны самбарыг NVDA навигацийн горим ба Windows навигацийн горимын хооронд сэлгэх боломж олгоно.
+Ялангуяа Jaws-аас шилжиж буй, эсвэл зөөврийн компьютерийн байрлалыг илүүд үздэг ч тооны самбартай бөгөөд түүнийг сумтай товч зэрэгт ашиглахыг хүсдэг хүмүүст хэрэгтэй.
+Энэ нэмэлт нь NVDA эхлэх эсвэл профайл солигдох үеийн Num Lock-ийн төлөвийг мөн удирдана.
+
+[my]
+နံပါတ်ခလုတ်ခုံ သွားလာမှုပုံစံ
+နံပါတ်ခလုတ်ခုံကို Windows သွားလာမှုပုံစံဖြင့် NVDA စတင်ရန်
+NVDA စတင်ချိန် သို့မဟုတ် ပရိုဖိုင်ဖွင့်ချိန်ရှိ Num Lock အခြေအနေ
+မပြောင်းပါနှင့်
+Num Lock ပိတ်ရန်
+Num Lock ဖွင့်ရန်
+Num Lock ၏ ကနဦးအခြေအနေသည် ပြင်ဆင်မှုပရိုဖိုင်အပေါ် မူတည်သည်
+နံပါတ်ခလုတ်ခုံကို NVDA သွားလာမှုနှင့် Windows သွားလာမှုအကြား ပြောင်းပေးသည်။
+နံပါတ်ခလုတ်ခုံပုံစံ {}။
+နံပါတ်ခလုတ်ခုံကို NVDA သွားလာမှုပုံစံနှင့် Windows သွားလာမှုပုံစံအကြား ပြောင်းနိုင်စေသည်။
+အထူးသဖြင့် Jaws မှ ပြောင်းလာသူများ၊ သို့မဟုတ် လက်ပ်တော့ပုံစံကို နှစ်သက်သော်လည်း နံပါတ်ခလုတ်ခုံရှိပြီး ၎င်းကို မြှားခလုတ်များအဖြစ် အသုံးပြုလိုသူများအတွက် အသုံးဝင်သည်။
+ဤအပိုပရိုဂရမ်သည် NVDA စတင်ချိန် သို့မဟုတ် ပရိုဖိုင်ပြောင်းချိန်တွင် Num Lock အခြေအနေကိုလည်း ထိန်းချုပ်ပေးသည်။
+
+[nb_NO]
+Navigasjonsmodus for det numeriske tastaturet
+Start NVDA med det numeriske tastaturet i Windows-navigasjonsmodus
+Tilstand for NumLock når NVDA starter eller en profil lastes
+Ikke endre
+Slå av NumLock
+Slå på NumLock
+Starttilstanden for NumLock avhenger av konfigurasjonsprofilen
+Veksler det numeriske tastaturet mellom NVDA-navigasjon og Windows-navigasjon.
+Numerisk tastatur: {}.
+Gjør det mulig å veksle det numeriske tastaturet mellom NVDA-navigasjon og Windows-navigasjon.
+Særlig nyttig hvis du kommer fra Jaws, eller hvis du foretrekker tastaturoppsettet for bærbar, men har et numerisk tastatur og vil bruke det som piltaster osv.
+Tillegget styrer også NumLock når NVDA starter eller profilen endres.
+
+[ne]
+नम्बर प्याड नेभिगेसन मोड
+नम्बर प्याडलाई Windows नेभिगेसन मोडमा राखेर NVDA सुरु गर्नुहोस्
+NVDA सुरु हुँदा वा प्रोफाइल लोड हुँदा नम्बर लकको अवस्था
+परिवर्तन नगर्नुहोस्
+नम्बर लक बन्द गर्नुहोस्
+नम्बर लक खोल्नुहोस्
+नम्बर लकको सुरुको अवस्था कन्फिगरेसन प्रोफाइलमा निर्भर हुन्छ
+नम्बर प्याडलाई NVDA नेभिगेसन र Windows नेभिगेसनबीच बदल्छ।
+नम्बर प्याड मोड {}।
+नम्बर प्याडलाई NVDA नेभिगेसन मोड र Windows नेभिगेसन मोडबीच बदल्न दिन्छ।
+विशेष गरी Jaws बाट आउनेहरू, वा ल्यापटप लेआउट मन पराउने तर नम्बर प्याड भएका र त्यसलाई तीर कुञ्जी आदिका रूपमा प्रयोग गर्न चाहनेहरूका लागि उपयोगी छ।
+यो एड-अनले NVDA सुरु हुँदा वा प्रोफाइल बदलिँदा नम्बर लकको अवस्था पनि नियन्त्रण गर्छ।
+
+[nl]
+Navigatiemodus van het numerieke toetsenblok
+NVDA starten met het numerieke toetsenblok in Windows-navigatiemodus
+Status van Num Lock bij het starten van NVDA of het laden van een profiel
+Niet wijzigen
+Num Lock uitschakelen
+Num Lock inschakelen
+De beginstatus van Num Lock is afhankelijk van het configuratieprofiel
+Schakelt het numerieke toetsenblok tussen NVDA-navigatie en Windows-navigatie.
+Modus numeriek toetsenblok: {}.
+Hiermee kunt u het numerieke toetsenblok schakelen tussen de navigatiemodus van NVDA en die van Windows.
+Vooral handig als u overstapt van Jaws, of als u de laptopindeling prettiger vindt, maar een numeriek toetsenblok hebt en het wilt gebruiken als pijltoetsen enz.
+De add-on regelt ook de status van Num Lock bij het starten van NVDA of het wisselen van profiel.
+
+[nn_NO]
+Navigasjonsmodus for det numeriske tastaturet
+Start NVDA med det numeriske tastaturet i Windows-navigasjonsmodus
+Tilstand for NumLock når NVDA startar eller ein profil blir lasta
+Ikkje endre
+Slå av NumLock
+Slå på NumLock
+Starttilstanden for NumLock avheng av konfigurasjonsprofilen
+Vekslar det numeriske tastaturet mellom NVDA-navigasjon og Windows-navigasjon.
+Numerisk tastatur: {}.
+Gjer det mogleg å veksle det numeriske tastaturet mellom NVDA-navigasjon og Windows-navigasjon.
+Særleg nyttig om du kjem frå Jaws, eller om du føretrekkjer tastaturoppsettet for berbar, men har eit numerisk tastatur og vil bruke det som piltastar osb.
+Tillegget styrer òg NumLock når NVDA startar eller profilen blir endra.
+
+[pa]
+ਨੰਬਰ ਪੈਡ ਨੈਵੀਗੇਸ਼ਨ ਮੋਡ
+ਨੰਬਰ ਪੈਡ ਨੂੰ Windows ਨੈਵੀਗੇਸ਼ਨ ਮੋਡ ਵਿੱਚ ਰੱਖ ਕੇ NVDA ਸ਼ੁਰੂ ਕਰੋ
+NVDA ਸ਼ੁਰੂ ਹੋਣ ਜਾਂ ਪ੍ਰੋਫਾਈਲ ਲੋਡ ਹੋਣ ਵੇਲੇ ਨੰਬਰ ਲਾਕ ਦੀ ਸਥਿਤੀ
+ਨਾ ਬਦਲੋ
+ਨੰਬਰ ਲਾਕ ਬੰਦ ਕਰੋ
+ਨੰਬਰ ਲਾਕ ਚਾਲੂ ਕਰੋ
+ਨੰਬਰ ਲਾਕ ਦੀ ਸ਼ੁਰੂਆਤੀ ਸਥਿਤੀ ਕਾਨਫੀਗਰੇਸ਼ਨ ਪ੍ਰੋਫਾਈਲ 'ਤੇ ਨਿਰਭਰ ਹੈ
+ਨੰਬਰ ਪੈਡ ਨੂੰ NVDA ਨੈਵੀਗੇਸ਼ਨ ਅਤੇ Windows ਨੈਵੀਗੇਸ਼ਨ ਵਿਚਕਾਰ ਬਦਲਦਾ ਹੈ।
+ਨੰਬਰ ਪੈਡ ਮੋਡ {}।
+ਨੰਬਰ ਪੈਡ ਨੂੰ NVDA ਨੈਵੀਗੇਸ਼ਨ ਮੋਡ ਅਤੇ Windows ਨੈਵੀਗੇਸ਼ਨ ਮੋਡ ਵਿਚਕਾਰ ਬਦਲਣ ਦਿੰਦਾ ਹੈ।
+ਖਾਸ ਕਰਕੇ ਉਹਨਾਂ ਲਈ ਲਾਭਦਾਇਕ ਜੋ Jaws ਤੋਂ ਆ ਰਹੇ ਹਨ, ਜਾਂ ਜਿਹਨਾਂ ਨੂੰ ਲੈਪਟਾਪ ਲੇਆਉਟ ਪਸੰਦ ਹੈ ਪਰ ਉਹਨਾਂ ਕੋਲ ਨੰਬਰ ਪੈਡ ਹੈ ਅਤੇ ਉਹ ਇਸਨੂੰ ਤੀਰ ਕੁੰਜੀਆਂ ਆਦਿ ਲਈ ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹਨ।
+ਇਹ ਐਡ-ਆਨ NVDA ਸ਼ੁਰੂ ਹੋਣ ਜਾਂ ਪ੍ਰੋਫਾਈਲ ਬਦਲਣ ਵੇਲੇ ਨੰਬਰ ਲਾਕ ਦੀ ਸਥਿਤੀ ਨੂੰ ਵੀ ਕੰਟਰੋਲ ਕਰਦਾ ਹੈ।
+
+[pl]
+Tryb nawigacji klawiatury numerycznej
+Uruchamiaj NVDA z klawiaturą numeryczną w trybie nawigacji Windows
+Stan klawisza Num Lock przy starcie NVDA lub wczytaniu profilu
+Nie zmieniaj
+Wyłącz Num Lock
+Włącz Num Lock
+Początkowy stan klawisza Num Lock zależy od profilu konfiguracji
+Przełącza klawiaturę numeryczną między nawigacją NVDA a nawigacją Windows.
+Tryb klawiatury numerycznej: {}.
+Umożliwia przełączanie klawiatury numerycznej między trybem nawigacji NVDA a trybem nawigacji Windows.
+Szczególnie przydatne przy przejściu z programu Jaws lub gdy wolisz układ laptopa, ale masz klawiaturę numeryczną i chcesz używać jej jako strzałek itp.
+Dodatek steruje także stanem klawisza Num Lock przy starcie NVDA lub zmianie profilu.
+
+[pt_BR]
+-
+-
+-
+-
+-
+-
+-
+-
+-
+Permite alternar o teclado numérico entre o modo de navegação do NVDA e o modo de navegação do Windows.
+É útil principalmente para quem vem do Jaws, ou para quem prefere o leiaute de laptop, mas tem teclado numérico e quer usá-lo para as setas, etc.
+O complemento também controla o estado do num lock ao iniciar o NVDA ou trocar de perfil.
+
+[ro]
+Mod de navigare pentru blocul numeric
+-
+-
+-
+-
+-
+-
+-
+-
+Permite comutarea blocului numeric între modul de navigare NVDA și modul de navigare Windows.
+Util mai ales dacă veniți de la Jaws sau dacă preferați aranjamentul pentru laptop, dar aveți bloc numeric și doriți să îl folosiți pentru tastele săgeți etc.
+Suplimentul controlează și starea Num Lock la pornirea NVDA sau la schimbarea profilului.
+
+[sk]
+Režim navigácie numerickej klávesnice
+Spustiť NVDA s numerickou klávesnicou v režime navigácie Windows
+Stav Num Lock pri spustení NVDA alebo načítaní profilu
+Nemeniť
+Vypnúť Num Lock
+Zapnúť Num Lock
+Počiatočný stav Num Lock závisí od konfiguračného profilu
+Prepína numerickú klávesnicu medzi navigáciou NVDA a navigáciou Windows.
+Režim numerickej klávesnice: {}.
+Umožňuje prepínať numerickú klávesnicu medzi režimom navigácie NVDA a režimom navigácie Windows.
+Hodí sa najmä pri prechode z programu Jaws, alebo ak uprednostňujete rozloženie laptop, ale máte numerickú klávesnicu a chcete ju používať ako šípky a podobne.
+Doplnok ovláda aj stav Num Lock pri spustení NVDA alebo zmene profilu.
+
+[sl]
+Način krmarjenja s številskim delom tipkovnice
+Zaženi NVDA s številskim delom tipkovnice v načinu krmarjenja Windows
+Stanje tipke Num Lock ob zagonu NVDA ali nalaganju profila
+Ne spremeni
+Izklopi Num Lock
+Vklopi Num Lock
+Začetno stanje tipke Num Lock je odvisno od profila konfiguracije
+Preklopi številski del tipkovnice med krmarjenjem NVDA in krmarjenjem Windows.
+Način številskega dela tipkovnice: {}.
+Omogoča preklapljanje številskega dela tipkovnice med načinom krmarjenja NVDA in načinom krmarjenja Windows.
+Posebej uporabno, če prehajate s programa Jaws, ali če imate raje razporeditev za prenosnike, a imate številski del tipkovnice in ga želite uporabljati za puščične tipke ipd.
+Dodatek nadzira tudi stanje tipke Num Lock ob zagonu NVDA ali menjavi profila.
+
+[so]
+Habka socodka ee furayaasha tirada
+Ku billow NVDA iyadoo furayaasha tiradu ay ku jiraan habka socodka ee Windows
+Xaaladda Num Lock marka NVDA bilaabmo ama astaan la soo raro
+Ha beddelin
+Dami Num Lock
+Shid Num Lock
+Xaaladda hore ee Num Lock waxay ku xiran tahay astaanta habaynta
+Wuxuu furayaasha tirada u kala beddelaa socodka NVDA iyo socodka Windows.
+Habka furayaasha tirada: {}.
+Wuxuu kuu oggolaanayaa inaad furayaasha tirada u kala beddesho habka socodka ee NVDA iyo habka socodka ee Windows.
+Gaar ahaan wuxuu u faa'iideeyaa dadka ka imanaya Jaws, ama kuwa doorbida qaabka laabtobka laakiin haysta furayaasha tirada oo doonaya inay u isticmaalaan furayaasha fallaaraha iwm.
+Kordhintu waxay sidoo kale maamushaa xaaladda Num Lock marka NVDA bilaabmo ama astaanta la beddelo.
+
+[sq]
+Mënyra e lundrimit të tastierës numerike
+Nis NVDA-në me tastierën numerike në mënyrën e lundrimit të Windows
+Gjendja e Num Lock kur niset NVDA ose ngarkohet një profil
+Mos e ndrysho
+Çaktivizo Num Lock
+Aktivizo Num Lock
+Gjendja fillestare e Num Lock varet nga profili i konfigurimit
+Kalon tastierën numerike midis lundrimit të NVDA-së dhe lundrimit të Windows.
+Mënyra e tastierës numerike: {}.
+Lejon kalimin e tastierës numerike midis mënyrës së lundrimit të NVDA-së dhe mënyrës së lundrimit të Windows.
+Veçanërisht e dobishme nëse vini nga Jaws, ose nëse parapëlqeni paraqitjen për laptop, por keni tastierë numerike dhe doni ta përdorni për tastet me shigjeta etj.
+Shtesa kontrollon edhe gjendjen e Num Lock kur niset NVDA ose ndryshohet profili.
+
+[sr]
+Režim navigacije numeričke tastature
+Pokreni NVDA sa numeričkom tastaturom u Windows režimu navigacije
+Stanje Num Lock tastera kada se NVDA pokrene ili se učita profil
+Ne menjaj
+Isključi Num Lock
+Uključi Num Lock
+Početno stanje Num Lock tastera zavisi od profila podešavanja
+Prebacuje numeričku tastaturu između NVDA navigacije i Windows navigacije.
+Režim numeričke tastature: {}.
+Omogućava prebacivanje numeričke tastature između NVDA režima navigacije i Windows režima navigacije.
+Posebno korisno ako prelazite sa programa Jaws, ili ako više volite laptop raspored, ali imate numeričku tastaturu i želite da je koristite za strelice i slično.
+Dodatak takođe upravlja stanjem Num Lock tastera pri pokretanju programa NVDA ili promeni profila.
+
+[sv]
+Navigeringsläge för numeriska tangentbordet
+Starta NVDA med det numeriska tangentbordet i Windows navigeringsläge
+Num Lock-läge när NVDA startar eller en profil läses in
+Ändra inte
+Stäng av Num Lock
+Slå på Num Lock
+Num Locks startläge beror på konfigurationsprofilen
+Växlar det numeriska tangentbordet mellan NVDA-navigering och Windows-navigering.
+Numeriskt tangentbord: {}.
+Gör det möjligt att växla det numeriska tangentbordet mellan NVDA-navigering och Windows-navigering.
+Särskilt användbart om du kommer från Jaws, eller om du föredrar tangentbordslayouten för bärbar dator men har ett numeriskt tangentbord och vill använda det som piltangenter osv.
+Tillägget styr även Num Lock när NVDA startar eller profilen ändras.
+
+[ta]
+எண் திட்டு வழிசெலுத்தல் நிலை
+எண் திட்டை Windows வழிசெலுத்தல் நிலையில் வைத்து NVDA-ஐத் துவக்குக
+NVDA துவங்கும்போது அல்லது தனியமைப்பு ஏற்றப்படும்போது எண் பூட்டின் நிலை
+மாற்ற வேண்டாம்
+எண் பூட்டை முடக்குக
+எண் பூட்டை இயக்குக
+எண் பூட்டின் தொடக்க நிலை அமைவடிவ தனியமைப்பைப் பொறுத்தது
+எண் திட்டை NVDA வழிசெலுத்தலுக்கும் Windows வழிசெலுத்தலுக்கும் இடையே மாற்றுகிறது.
+எண் திட்டு நிலை {}.
+எண் திட்டை NVDA வழிசெலுத்தல் நிலைக்கும் Windows வழிசெலுத்தல் நிலைக்கும் இடையே மாற்ற உதவுகிறது.
+குறிப்பாக Jaws-இலிருந்து மாறுபவர்களுக்கும், மடிக்கணினி அமைப்பை விரும்பினாலும் எண் திட்டு வைத்திருந்து அதை அம்பு விசைகள் போன்றவற்றுக்குப் பயன்படுத்த விரும்புபவர்களுக்கும் பயனுள்ளது.
+NVDA துவங்கும்போது அல்லது தனியமைப்பு மாறும்போது எண் பூட்டின் நிலையையும் இந்த நீட்சிநிரல் கட்டுப்படுத்துகிறது.
+
+[th]
+โหมดนำทางของแป้นตัวเลข
+เริ่ม NVDA โดยให้แป้นตัวเลขอยู่ในโหมดนำทางของ Windows
+สถานะ Num Lock เมื่อ NVDA เริ่มทำงานหรือโหลดโปรไฟล์
+ไม่เปลี่ยน
+ปิด Num Lock
+เปิด Num Lock
+สถานะเริ่มต้นของ Num Lock ขึ้นอยู่กับโปรไฟล์การตั้งค่า
+สลับแป้นตัวเลขระหว่างการนำทางของ NVDA และการนำทางของ Windows
+โหมดแป้นตัวเลข {}
+ช่วยให้สลับแป้นตัวเลขระหว่างโหมดนำทางของ NVDA และโหมดนำทางของ Windows ได้
+มีประโยชน์โดยเฉพาะหากคุณย้ายมาจาก Jaws หรือชอบใช้ผังแป้นพิมพ์แบบแล็ปท็อปแต่มีแป้นตัวเลขและต้องการใช้เป็นปุ่มลูกศรและอื่นๆ
+ส่วนเสริมนี้ยังควบคุมสถานะ Num Lock เมื่อเริ่ม NVDA หรือเปลี่ยนโปรไฟล์ด้วย
+
+[uk]
+-
+-
+-
+-
+-
+-
+-
+-
+-
+Дозволяє перемикати цифровий блок між режимом навігації NVDA та режимом навігації Windows.
+Особливо корисно, якщо ви переходите з Jaws, або якщо ви надаєте перевагу розкладці для ноутбука, але маєте цифровий блок і хочете використовувати його для стрілок тощо.
+Додаток також керує станом Num Lock під час запуску NVDA або зміни профілю.
+
+[ur]
+نمبر پیڈ نیویگیشن موڈ
+NVDA کو نمبر پیڈ کے Windows نیویگیشن موڈ میں شروع کریں
+NVDA شروع ہونے یا پروفائل لوڈ ہونے پر نم لاک کی حالت
+تبدیل نہ کریں
+نم لاک بند کریں
+نم لاک چالو کریں
+نم لاک کی ابتدائی حالت کنفیگریشن پروفائل پر منحصر ہے
+نمبر پیڈ کو NVDA نیویگیشن اور Windows نیویگیشن کے درمیان بدلتا ہے۔
+نمبر پیڈ موڈ {}۔
+نمبر پیڈ کو NVDA نیویگیشن موڈ اور Windows نیویگیشن موڈ کے درمیان بدلنے دیتا ہے۔
+خاص طور پر ان کے لیے مفید ہے جو Jaws سے آ رہے ہیں، یا جو لیپ ٹاپ لے آؤٹ پسند کرتے ہیں مگر ان کے پاس نمبر پیڈ ہے اور وہ اسے تیر والی کلیدوں وغیرہ کے لیے استعمال کرنا چاہتے ہیں۔
+یہ ایڈ آن NVDA شروع ہونے یا پروفائل بدلنے پر نم لاک کی حالت بھی کنٹرول کرتا ہے۔
+
+[vi]
+Chế độ điều hướng của bàn phím số
+Khởi động NVDA với bàn phím số ở chế độ điều hướng của Windows
+Trạng thái khóa bàn phím số khi khởi động NVDA hoặc nạp hồ sơ
+Không thay đổi
+Tắt khóa bàn phím số
+Bật khóa bàn phím số
+Trạng thái ban đầu của khóa bàn phím số phụ thuộc vào hồ sơ cấu hình
+Chuyển bàn phím số giữa chế độ điều hướng của NVDA và của Windows.
+Chế độ bàn phím số {}.
+Cho phép chuyển bàn phím số giữa chế độ điều hướng của NVDA và chế độ điều hướng của Windows.
+Đặc biệt hữu ích nếu bạn chuyển từ Jaws sang, hoặc nếu bạn thích kiểu bàn phím laptop nhưng có bàn phím số và muốn dùng nó làm các phím mũi tên, v.v.
+Add-on này cũng điều khiển trạng thái khóa bàn phím số khi khởi động NVDA hoặc đổi hồ sơ.
+
+[zh_HK]
+數字鍵盤導覽模式
+啟動 NVDA 時將數字鍵盤設為 Windows 導覽模式
+NVDA 啟動或載入組態設定時的 Num Lock 狀態
+不變更
+關閉 Num Lock
+開啟 Num Lock
+Num Lock 的初始狀態依組態設定而定
+在 NVDA 導覽模式與 Windows 導覽模式之間切換數字鍵盤。
+數字鍵盤模式 {}。
+可讓數字鍵盤在 NVDA 導覽模式與 Windows 導覽模式之間切換。
+特別適合由 Jaws 轉用過來的用戶，或喜歡使用手提電腦鍵盤配置，但有數字鍵盤並想把它用作方向鍵等的用戶。
+此附加組件亦可控制啟動 NVDA 或更改組態設定時的 Num Lock 狀態。
+
+[zh_TW]
+數字鍵盤導覽模式
+啟動 NVDA 時將數字鍵盤設為 Windows 導覽模式
+NVDA 啟動或載入設定檔時的 Num Lock 狀態
+不變更
+關閉 Num Lock
+開啟 Num Lock
+Num Lock 的初始狀態依組態設定檔而定
+在 NVDA 導覽模式與 Windows 導覽模式之間切換數字鍵盤。
+數字鍵盤模式 {}。
+可讓數字鍵盤在 NVDA 導覽模式與 Windows 導覽模式之間切換。
+特別適合從 Jaws 轉換過來的使用者，或偏好筆記型電腦鍵盤配置，但有數字鍵盤並想把它當作方向鍵等使用的人。
+此附加元件也能控制啟動 NVDA 或切換設定檔時的 Num Lock 狀態。

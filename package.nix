@@ -65,8 +65,10 @@ stdenvNoCC.mkDerivation {
   dontConfigure = true;
 
   # The add-on's own build, as for Windows: translations, guides and manifest.
+  # Before it, the messages that have no translation of the authors get ours.
   buildPhase = ''
     runHook preBuild
+    python3 linux/fill_translations.py linux/translations.txt addon/locale
     # An archive cannot hold the dates of the Nix store, which are before 1980.
     find . -exec touch -d @$SOURCE_DATE_EPOCH {} +
     PYTHONPATH=${python3.pkgs.makePythonPath [ python3.pkgs.markdown ]} scons
@@ -125,7 +127,9 @@ stdenvNoCC.mkDerivation {
       Alt+Linda+Numpad Plus, with Num Lock off, and the numpad works as it does
       without a screen reader: Home, End, Page Up, Page Down and the arrows, also
       with Shift, Control and the Linda key. The same keys switch it back. It can
-      also start that way, and turn Num Lock on or off when Linda starts.
+      also start that way, and turn Num Lock on or off when Linda starts. It
+      speaks all of Linda's languages; fifty of them are an AI's translations
+      that no native speaker has checked.
 
       Numpad Nav Mode was written for NVDA by Luke Davis (Open Source Systems,
       Ltd.) and is maintained by Luke Davis and Joseph Lee. Josh Kennedy brought it to Linda.
