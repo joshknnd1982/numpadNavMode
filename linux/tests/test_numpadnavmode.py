@@ -495,4 +495,5 @@ def test_manyLanguages(start, language):
 	heardInAnyForm(session, words("Initial numlock state is configuration profile dependent"), since=mark)
 	session.press("Escape")
 	# In Linda's own Kurdish the menu item for her guide is only "&", which the window library complains of.
-	session.end(ignoring=("stderr",) if language == "kmr" else ())
+	# In Chinese she looks for a library that cuts sentences into words, which she does not have on Linux yet, and logs that.
+	session.end(ignoring=("stderr",) if language == "kmr" else (), allowed=("cppjieba",) if language.startswith("zh") else ())
