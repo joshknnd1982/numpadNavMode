@@ -37,6 +37,10 @@ example, Linda+Numpad 8 is Linda+Up Arrow, which reads the line.
 
 Press Alt+Linda+Numpad Plus again. You hear "Numpad mode NVDA." The numpad reads for Linda again. NVDA in that message is Linda.
 
+The add-on speaks the language you chose for Linda, where it has a translation: Bulgarian, Chinese (simplified), Finnish,
+French, Galician, German, Portuguese (Brazil and Portugal), Romanian, Russian, Spanish, Turkish and Ukrainian. In a few of them a
+word or two is still English. In every other language it speaks English.
+
 ## Settings
 
 Open Linda's menu with Linda+N, then Preferences, then Settings, and choose the category Numpad Nav Mode.
@@ -60,7 +64,7 @@ is kept in another folder, and the message says where.
 In a real Linda on a desktop without a screen, every numpad key was pressed with no modifier, with Shift, with Control and with
 both, and the program with the text wrote down which keys it got and where the cursor went. This was done with the desktop and the
 laptop layout, and in both ways in which Linda can get the keys. The settings, configuration profiles, Num Lock, a page in Firefox,
-the German translation, and the small window with Linda and with Orca were tested too.
+the messages in every language it has, and the small window with Linda and with Orca were tested too.
 
 Not tested: a real keyboard and a laptop's own numpad keys behind Fn.
 

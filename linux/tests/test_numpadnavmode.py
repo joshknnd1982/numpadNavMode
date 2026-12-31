@@ -3,6 +3,7 @@
 """Numpad Nav Mode in a real, running Linda: every numpad key with every modifier, typed as somebody types it into a text, and
 what the text's program got. It has the tests that the add-on's author asks for in tests.md, and the settings."""
 
+import gettext
 import json
 import sys
 import time
@@ -10,7 +11,7 @@ from pathlib import Path
 
 import desktopSession
 import pytest
-from lindaRig import Session, configFolder, plain
+from lindaRig import ADDON, Session, configFolder
 from webSession import startFirefox
 
 pytestmark = pytest.mark.rigSession("x11")
@@ -251,14 +252,14 @@ def test_theGesturesOfThePersonWithoutSaving(start):
 	session.end()
 
 
-def openPanel(session):
+def openPanel(session, words=str):
 	mark = session.mark()
 	session.begin("""
 		import gui, wx
 		from globalPlugins import numpadNavMode
 		wx.CallAfter(gui.mainFrame.popupSettingsDialog, gui.settingsDialogs.NVDASettingsDialog, numpadNavMode.NumpadNavModeSettings)
 	""")
-	session.heard("Numpad Nav Mode", "Start NVDA with the numpad set to Windows nav mode", "check box", since=mark, timeout=20)
+	session.heard(words("Numpad Nav Mode"), words("Start NVDA with the numpad set to Windows nav mode"), since=mark, timeout=20)
 	print("The settings open:", session.quiet(mark))
 
 
@@ -406,20 +407,38 @@ def test_onAPage(start, desktop, tmp_path):
 	session.end()
 
 
-def test_manyLanguages(start):
-	"""Its words come in the language of Linda."""
-	session = start(more="[general]\nlanguage = de")
-	mark = session.mark()
-	session.press("alt+Insert+KP_Add")
-	session.wait(lambda: session.speech(mark), mark, "the mode")
-	said = session.quiet(mark)
-	print(said)
-	assert said and plain(said[0]) != plain("Numpad mode Windows.") and "windows" in plain(said[0])
-	guide = session.run("""
-		import addonHandler
+#: The languages the add-on has messages in, and three of Linda's others, where it speaks English.
+LANGUAGES = ("bg", "de", "es", "fi", "fr", "gl", "pt_BR", "pt_PT", "ro", "ru", "tr", "uk", "zh_CN")
+IN_ENGLISH = ("en", "it", "ja")
+
+
+@pytest.mark.parametrize("language", (*LANGUAGES, *IN_ENGLISH))
+def test_manyLanguages(start, language):
+	"""Its words come in the language of Linda, where it has them, and in English where not."""
+	words = gettext.translation("nvda", ADDON / "locale", [language], fallback=True).gettext
+	assert (words("Do not change") != "Do not change") is (language in LANGUAGES)
+	session = start(more=f"[general]\nlanguage = {language}")
+	for mode in ("Windows", "NVDA"):
+		mark = session.mark()
+		session.press("alt+Insert+KP_Add")
+		session.heard(words("Numpad mode {}.").format(words(mode)), since=mark)
+		print(language, session.quiet(mark, 0.4))
+	facts = session.run("""
+		import addonHandler, inputCore
+		from globalPlugins import numpadNavMode
 		addon = next(a for a in addonHandler.getRunningAddons() if a.name == "numpadNavMode")
-		result = [addon.getDocFilePath(), addon.manifest["summary"]]
+		described = [info.displayName for scripts in inputCore.manager.getAllGestureMappings().values() for info in scripts.values() if info.moduleName == "globalPlugins.numpadNavMode"]
+		result = [addon.manifest["summary"], numpadNavMode.NumpadNavModeSettings.title, described, addon.getDocFilePath()]
 	""")
-	print(guide)
-	assert guide[0].endswith("/de/readme.html")
+	print(facts)
+	assert facts[1] == words("Numpad Nav Mode")
+	assert facts[2] == [words("Toggles the numpad between NVDA navigation and Windows navigation modes.")]
+	assert (ADDON / "doc" / language).is_dir() is facts[3].endswith(f"/{language}/readme.html")
+	mark = session.mark()
+	openPanel(session, words)
+	session.press("Tab")
+	session.heard(words("State of numlock when NVDA starts or profile loads"), words("Do not change"), since=mark)
+	session.press("Tab")
+	session.heard(words("Initial numlock state is configuration profile dependent"), since=mark)
+	session.press("Escape")
 	session.end()
