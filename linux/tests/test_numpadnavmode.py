@@ -329,6 +329,7 @@ def test_numLockIsTurnedOffAtTheStart(start):
 	keyboard.press("Num_Lock")
 	assert numLockOn()
 	session = start(more="[numpadNavMode]\ninitialNumlockState = 1\nstartInWindowsMode = True")
+	print(numLockOn(), session.run(NUM_LOCK), [line for line in session.log.split("\n") if "umlock" in line or "No key" in line])
 	assert not numLockOn() and session.run(NUM_LOCK) & 1 == 0
 	editor = Editor(session)
 	assert not everyKey(session, editor)
@@ -337,6 +338,26 @@ def test_numLockIsTurnedOffAtTheStart(start):
 	assert numLockOn()
 	keyboard.press("Num_Lock")
 	keyboard.close()
+
+
+def test_whatNumLockDoes(start):
+	"""For finding a fault: the state of Num Lock as the desktop has it and as Linda has it, after she sends the key and after a person presses it."""
+	for route in ("x11", "kernel"):
+		session = start(route=route)
+		for act in ("send", "send", "press", "press", "send", "press", "send", "send"):
+			mark = len(session.log)
+			if act == "send":
+				session.run('from keyboardHandler import KeyboardInputGesture\nKeyboardInputGesture.fromName("numLock").send()')
+			else:
+				session.press("Num_Lock")
+			states = []
+			for _try in range(6):
+				states.append((numLockOn(), session.run(NUM_LOCK)))
+				time.sleep(0.15)
+			print(route, act, states)
+			print("   ", [line for line in session.log[mark:].split("\n") if "ock" in line or "No key" in line][:8])
+		session.end()
+		session.close()
 
 
 def test_profiles(start):
@@ -353,6 +374,7 @@ def test_profiles(start):
 	for name, wanted in (("numbers", 1), (None, 0), ("numbers", 1), (None, 0)):
 		session.run(f"import config\nconfig.conf.manualActivateProfile({name!r})")
 		time.sleep(0.6)
+		print(name, numLockOn(), session.run(NUM_LOCK), [line for line in session.log.split("\n") if "umlock" in line or "No key" in line][-6:])
 		assert session.run(NUM_LOCK) & 1 == wanted, name
 		print(f"Profile {name or 'normal configuration'}: Num Lock {'on' if wanted else 'off'}")
 	session.end()
@@ -374,7 +396,7 @@ def test_onAPage(start, desktop, tmp_path):
 	toggle(session, "Windows")
 	for key, words in (
 		("control+KP_Home", "Top of the page"), ("KP_Down", "First words here."), ("KP_Down", "Second words here."),
-		("KP_Up", "First words here."), ("KP_Right", "i"), ("control+KP_Right", "words"), ("KP_End", "."), ("KP_Home", "F"),
+		("KP_Up", "First words here."), ("KP_Right", "i"), ("control+KP_Right", "words"), ("KP_End", "dot"), ("KP_Home", "F"),
 		("control+KP_End", "The very last words."),
 	):
 		mark = session.mark()

@@ -105,7 +105,7 @@ jobs:
           - everyKeyWithEveryModifier and x11
           - everyKeyWithEveryModifier and kernel
           - theOtherKeysAndLinda or itIsExplained or theGesturesOfThePerson
-          - settingsByKeys or numLockIsTurnedOff or profiles or onAPage or manyLanguages
+          - settingsByKeys or numLockIsTurnedOff or whatNumLockDoes or profiles or onAPage or manyLanguages
     steps:
       - uses: actions/checkout@v5
         with:
