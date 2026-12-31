@@ -45,8 +45,8 @@ The add-on's own translators made thirteen of them: Bulgarian, Chinese (simplifi
 Portuguese (Brazil and Portugal), Romanian, Russian, Spanish, Turkish and Ukrainian. The other fifty, and a few sentences that
 were still English in the thirteen, were written by Claude, an AI, for this package. They use the words of Linda's own
 translations for the numpad and for Num Lock, but no native speaker has checked them. The less common a language is, the more
-likely are mistakes. If something is wrong, please say so at https://github.com/joshknnd1982/numpadNavMode/issues, or correct it
-in the file `linux/translations.txt`.
+likely are mistakes. If something is wrong, please correct it in the file `linux/translations.txt`, and send that as a pull
+request to https://github.com/joshknnd1982/numpadNavMode.
 
 The guide inside the add-on is in English for most languages.
 
