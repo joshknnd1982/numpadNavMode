@@ -1,0 +1,403 @@
+# Copyright (C) 2026 Josh Kennedy
+# This file is covered by the GNU General Public License version 2, or, at your option, any later version.
+"""Numpad Nav Mode in a real, running Linda: every numpad key with every modifier, typed as somebody types it into a text, and
+what the text's program got. It has the tests that the add-on's author asks for in tests.md, and the settings."""
+
+import json
+import sys
+import time
+from pathlib import Path
+
+import desktopSession
+import pytest
+from lindaRig import Session, configFolder, plain
+from webSession import startFirefox
+
+pytestmark = pytest.mark.rigSession("x11")
+
+EDITOR = Path(__file__).parent / "programs" / "editor.py"
+#: Linda's key, by keyboard layout, and the lines for nvda.ini that choose the layout.
+LAYOUTS = {
+	"desktop": ("Insert", "[keyboard]\nNVDAModifierKeys = 6\nkeyboardLayout = desktop"),
+	"laptop": ("Caps_Lock", "[keyboard]\nNVDAModifierKeys = 1\nkeyboardLayout = laptop"),
+}
+ROUTES = (("desktop", "x11"), ("desktop", "kernel"), ("laptop", "x11"), ("laptop", "kernel"))
+#: The keys of the numpad with Num Lock off, by the number on them, and what each is in Windows mode, as GTK names it.
+NUMPAD = {7: "KP_Home", 8: "KP_Up", 9: "KP_Prior", 4: "KP_Left", 6: "KP_Right", 1: "KP_End", 2: "KP_Down", 3: "KP_Next"}
+MEANS = {7: "Home", 8: "Up", 9: "Page_Up", 4: "Left", 6: "Right", 1: "End", 2: "Down", 3: "Page_Down"}
+MODIFIERS = ("", "shift+", "control+", "shift+control+")
+START = (30, 12)
+LINE = "Line 30, apples and pears"
+LAST = len("Line 60, apples and pears")
+#: Where the cursor is after each key from line 30, column 12, which is after the third letter of "apples". The lines of Page
+#: Up and Page Down depend on the size of the window: None.
+LANDS = {
+	"7": (30, 0), "8": (29, 12), "9": None, "4": (30, 11), "6": (30, 13), "1": (30, len(LINE)), "2": (31, 12), "3": None,
+	"control+7": (1, 0), "control+1": (60, LAST), "control+4": (30, 9), "control+6": (30, 15),
+}
+GESTURES = """
+	import inputCore
+	result = sorted([gesture, cls.__name__, script] for cls, gesture, script in inputCore.manager.userGestureMap.getScriptsForAllGestures())
+"""
+NUM_LOCK = "import winUser\nresult = winUser.getKeyState(winUser.VK_NUMLOCK)"
+
+
+@pytest.fixture
+def start(desktop, tmp_path):
+	"""start(...) gives a Session; every one of them is stopped at the end."""
+	sessions = []
+
+	def make(config=None, *, layout="desktop", more="", files=None, **options):
+		if config is None:
+			config = configFolder(tmp_path / f"config{len(sessions)}", files=files, more=LAYOUTS[layout][1] + "\n" + more)
+		sessions.append(Session(desktop, tmp_path, config, **options))
+		sessions[-1].key = LAYOUTS[layout][0]
+		return sessions[-1]
+	yield make
+	for session in sessions:
+		session.close()
+
+
+class Editor:
+	def __init__(self, session):
+		self.session = session
+		mark = session.mark()
+		self.program = session.desktop.startApp([sys.executable, str(EDITOR)], title="Numpad editor")
+		assert self.program.stdout.readline() == "ready\n"
+		desktopSession.activate("Numpad editor")
+		session.heard("Numpad editor", since=mark)
+		session.quiet(mark)
+
+	def ask(self, line):
+		self.program.stdin.write(line + "\n")
+		self.program.stdin.flush()
+		return json.loads(self.program.stdout.readline())
+
+	def after(self, chord, *, place=START, seconds=0.35):
+		"""What the program got from this chord with the cursor at this place, and where the cursor is now."""
+		if place:
+			self.ask("place {} {}".format(*place))
+			time.sleep(0.05)
+		self.session.press(chord)
+		time.sleep(seconds)
+		return self.ask("state")
+
+
+def toggle(session, mode):
+	mark = session.mark()
+	session.press(f"alt+{session.key}+KP_Add")
+	session.heard(f"Numpad mode {mode}.", since=mark)
+	assert session.quiet(mark, 0.4) == [f"Numpad mode {mode}."]
+
+
+def switched(keys):
+	"""The names without the difference between the numpad's Home and the other Home, which programs do not make."""
+	return [key.replace("KP_", "") for key in keys]
+
+
+def everyKey(session, editor):
+	"""Every numpad key with every modifier does what the key without a numpad does. The lines say what happened."""
+	wrong = []
+	for number, key in NUMPAD.items():
+		for modifiers in MODIFIERS:
+			state = editor.after(modifiers + key)
+			where = (state["line"], state["column"])
+			wanted = "+".join([*filter(None, modifiers.split("+")), MEANS[number]])
+			lands = LANDS.get(modifiers.replace("shift+", "") + str(number))
+			right = switched(state["keys"]) == [wanted] and (lands is None or where == lands)
+			if modifiers == "" and number in (9, 3):
+				right = right and (where[0] < 25 if number == 9 else where[0] > 35)
+			if modifiers.startswith("shift+") and lands:
+				right = right and bool(state["selected"])
+			print(f"numpad {modifiers}{number}: the program got {state['keys']}, line {where[0]}, column {where[1]}, selected {len(state['selected'])} characters{'' if right else '  WRONG'}")
+			if not right:
+				wrong.append((modifiers + str(number), wanted, state["keys"], where))
+	return wrong
+
+
+@pytest.mark.parametrize("layout, route", ROUTES)
+def test_everyKeyWithEveryModifier(start, layout, route):
+	"""The author's "keys work test", and that the numpad reads again afterwards."""
+	session = start(layout=layout, route=route)
+	editor = Editor(session)
+	before = session.run(GESTURES)
+	if layout == "desktop":
+		mark = session.mark()
+		state = editor.after("KP_Up")
+		assert state["keys"] == [] and (state["line"], state["column"]) == START, state
+		print("In Linda's mode numpad 8 says", session.quiet(mark), "and the program gets nothing")
+	toggle(session, "Windows")
+	wrong = everyKey(session, editor)
+	assert not wrong
+	toggle(session, "NVDA")
+	assert session.run(GESTURES) == before == []
+	if layout == "desktop":
+		state = editor.after("KP_Up")
+		assert state["keys"] == [] and (state["line"], state["column"]) == START, state
+	# And once more, as a person goes back and forth.
+	toggle(session, "Windows")
+	assert switched(editor.after("KP_Home")["keys"]) == ["Home"]
+	toggle(session, "NVDA")
+	assert session.run(GESTURES) == []
+	session.end()
+
+
+@pytest.mark.parametrize("layout, route", ROUTES[:3])
+def test_theOtherKeysAndLinda(start, layout, route):
+	"""Numpad 5, plus, times, divide and Enter are the program's in Windows mode, Linda+numpad is Linda+arrow, and what is said is right."""
+	session = start(layout=layout, route=route)
+	editor = Editor(session)
+	toggle(session, "Windows")
+	for key, typed in (("KP_Add", "+"), ("KP_Multiply", "*"), ("KP_Divide", "/"), ("KP_Subtract", "-"), ("KP_Enter", "\n"), ("KP_Begin", "")):
+		state = editor.after(key)
+		line = state["text"].split("Line 29, apples and pears\n")[1].split("\nLine 31")[0]
+		print(f"{key}: the program got {state['keys']}, and the line is {line!r}")
+		assert line == LINE[:12] + typed + LINE[12:], key
+		if typed:
+			editor.after("BackSpace", place=None)
+	assert editor.ask("state")["text"].splitlines()[29] == LINE
+	for key, words in (("KP_Down", "Line 31, apples and pears"), ("KP_Up", "Line 29, apples and pears"), ("KP_Home", "L"), ("KP_Left", "p"), ("KP_Right", "l")):
+		editor.ask("place 30 12")
+		session.quiet(session.mark(), 0.3)
+		mark = session.mark()
+		session.press(key)
+		session.heard(words, since=mark)
+		said = session.quiet(mark, 0.4)
+		print(f"{key}: {said}")
+		assert said == [words]
+	if layout == "desktop":
+		# Linda+Up reads the line, Linda+Down reads on from here, Linda+End reads the status bar.
+		editor.ask("place 58 0")
+		session.quiet(session.mark(), 0.3)
+		mark = session.mark()
+		session.press("Insert+KP_Up")
+		session.heard("Line 58, apples and pears", since=mark)
+		print("Linda+numpad 8:", session.quiet(mark))
+		mark = session.mark()
+		session.press("Insert+KP_Down")
+		session.heard("Line 58", "Line 59", "Line 60", since=mark, timeout=20)
+		print("Linda+numpad 2:", session.quiet(mark, 1.5))
+		mark = session.mark()
+		session.press("Insert+KP_End")
+		session.wait(lambda: session.speech(mark), mark, "something about the status bar")
+		print("Linda+numpad 1:", session.quiet(mark))
+	session.end()
+
+
+def test_itIsExplainedAndItsKeyIsFree(start):
+	"""The author's "user help test"."""
+	session = start()
+	bound = session.run("""
+		import addonHandler, inputCore
+		result = {"version": next(a.version for a in addonHandler.getRunningAddons() if a.name == "numpadNavMode"), "keys": []}
+		for category, scripts in inputCore.manager.getAllGestureMappings().items():
+			for name, info in scripts.items():
+				for gesture in info.gestures:
+					if set(gesture.lower().partition(":")[2].split("+")) == {"nvda", "alt", "numpadplus"}:
+						result["keys"].append([category, name, gesture, info.moduleName])
+	""")
+	print(bound)
+	assert [key[3] for key in bound["keys"]] == ["globalPlugins.numpadNavMode"], "Alt+Linda+numpad plus belongs to something else as well"
+	mark = session.mark()
+	session.press("Insert+1", "alt+Insert+KP_Add", "Insert+1")
+	print(session.heard("input help on", "Toggles the numpad between NVDA navigation and Windows navigation modes", "input help off", since=mark))
+	toggle(session, "Windows")
+	toggle(session, "NVDA")
+	session.end()
+
+
+def test_theGesturesOfThePersonStay(start):
+	"""The author's "no stray gestures" and "no saved gestures" tests, with a gesture on a numpad key as well."""
+	session = start()
+	assert session.run(GESTURES) == []
+	session.run("""
+		import inputCore
+		inputCore.manager.userGestureMap.add("kb:control+shift+f8", "globalCommands", "GlobalCommands", "dateTime")
+		inputCore.manager.userGestureMap.add("kb:control+numpad7", "globalCommands", "GlobalCommands", "title")
+		inputCore.manager.userGestureMap.save()
+	""")
+	own = session.run(GESTURES)
+	file = session.settings / "gestures.ini"
+	saved = file.read_text(encoding="utf-8")
+	print(own, saved, sep="\n")
+	assert len(own) == 2 and "numpad7" in saved and "f8" in saved
+	editor = Editor(session)
+	toggle(session, "Windows")
+	assert switched(editor.after("control+KP_Home")["keys"]) == ["control+Home"]
+	mark = session.mark()
+	session.press("control+shift+F8")
+	session.wait(lambda: session.speech(mark), mark, "the time")
+	session.run("import inputCore\ninputCore.manager.userGestureMap.save()")
+	inWindowsMode = file.read_text(encoding="utf-8")
+	print("Saved while in Windows mode:", inWindowsMode, sep="\n")
+	assert "kb:end" not in inWindowsMode and "f8" in inWindowsMode
+	assert switched(editor.after("KP_End")["keys"]) == ["End"], "saving ended the Windows mode"
+	toggle(session, "NVDA")
+	now = session.run(GESTURES)
+	print("Back in Linda's mode:", now)
+	assert [one for one in own if "f8" in one[0]] == [one for one in now if "f8" in one[0]]
+	assert not [one for one in now if one not in own], "gestures of the add-on were left over"
+	print("The gesture on a numpad key is", "still there" if now == own else "LOST after saving in Windows mode")
+	session.end()
+
+
+def test_theGesturesOfThePersonWithoutSaving(start):
+	session = start()
+	session.run('import inputCore\ninputCore.manager.userGestureMap.add("kb:control+numpad7", "globalCommands", "GlobalCommands", "title")')
+	own = session.run(GESTURES)
+	toggle(session, "Windows")
+	toggle(session, "NVDA")
+	assert session.run(GESTURES) == own and len(own) == 1
+	session.end()
+
+
+def openPanel(session):
+	mark = session.mark()
+	session.begin("""
+		import gui, wx
+		from globalPlugins import numpadNavMode
+		wx.CallAfter(gui.mainFrame.popupSettingsDialog, gui.settingsDialogs.NVDASettingsDialog, numpadNavMode.NumpadNavModeSettings)
+	""")
+	session.heard("Numpad Nav Mode", "Start NVDA with the numpad set to Windows nav mode", "check box", since=mark, timeout=20)
+	print("The settings open:", session.quiet(mark))
+
+
+@pytest.mark.parametrize("route", ("x11", "kernel"))
+def test_settingsByKeysAndARestart(start, route):
+	"""The three settings, worked by keys and heard, and what they do when Linda starts and ends."""
+	session = start(route=route)
+	assert session.run(NUM_LOCK) & 1 == 0
+	openPanel(session)
+	mark = session.mark()
+	session.press("space")
+	print(session.heard("checked", since=mark))
+	mark = session.mark()
+	session.press("Tab")
+	print(session.heard("State of numlock when NVDA starts or profile loads", "combo box", "Do not change", since=mark))
+	mark = session.mark()
+	session.press("Down", "Down", gap=0.6)
+	print(session.heard("Turn numlock off", "Turn numlock on", since=mark))
+	mark = session.mark()
+	session.press("Tab")
+	print(session.heard("Initial numlock state is configuration profile dependent", "check box", "not checked", since=mark))
+	session.press("Return")
+	session.wait(lambda: session.conf("numpadNavMode", "startInWindowsMode"), mark, "the settings are kept")
+	assert session.conf("numpadNavMode", "initialNumlockState") == 2
+	assert session.run(NUM_LOCK) & 1 == 0, "Num Lock is for the next start"
+	session.end()
+	print((session.settings / "nvda.ini").read_text(encoding="utf-8").partition("[numpadNavMode]")[2][:200])
+	session.close()
+
+	again = start(session, app=False, route=route, first="")
+	time.sleep(3)
+	assert again.run("import globalVars\nresult = globalVars.numpadNavMode") == 0, "she did not start in Windows mode"
+	editor = Editor(again)
+	assert again.run(NUM_LOCK) & 1 == 1, "Num Lock was not turned on"
+	state = editor.after("KP_Home")
+	print("With Num Lock on, numpad 7 types", state["keys"])
+	assert state["text"].splitlines()[29] == LINE[:12] + "7" + LINE[12:]
+	editor.after("BackSpace", place=None)
+	again.press("Num_Lock")
+	time.sleep(0.5)
+	assert again.run(NUM_LOCK) & 1 == 0
+	assert switched(editor.after("KP_Home")["keys"]) == ["Home"]
+	again.press("Num_Lock")
+	time.sleep(0.5)
+	assert again.run(NUM_LOCK) & 1 == 1
+	again.end()
+	time.sleep(0.5)
+	if route == "x11":
+		assert not numLockOn(), "Num Lock was not put back when Linda ended"
+		print("Num Lock is off again after Linda ended")
+
+
+def numLockOn():
+	from Xlib import X, display
+
+	connection = display.Display()
+	try:
+		return bool(connection.screen().root.query_pointer().mask & X.Mod2Mask)
+	finally:
+		connection.close()
+
+
+def test_numLockIsTurnedOffAtTheStart(start):
+	"""The other way: Num Lock is on before Linda starts, and she turns it off, and on again at her end."""
+	from keySession import Keyboard
+
+	keyboard = Keyboard()
+	keyboard.press("Num_Lock")
+	assert numLockOn()
+	session = start(more="[numpadNavMode]\ninitialNumlockState = 1\nstartInWindowsMode = True")
+	assert not numLockOn() and session.run(NUM_LOCK) & 1 == 0
+	editor = Editor(session)
+	assert not everyKey(session, editor)
+	session.end()
+	time.sleep(0.5)
+	assert numLockOn()
+	keyboard.press("Num_Lock")
+	keyboard.close()
+
+
+def test_profiles(start):
+	"""Num Lock follows the configuration profile, where that is chosen."""
+	session = start(more="[numpadNavMode]\nprofilesUseInitialNumlockState = True")
+	session.run("""
+		import config
+		config.conf.createProfile("numbers")
+		config.conf.manualActivateProfile("numbers")
+		config.conf["numpadNavMode"]["initialNumlockState"] = 2
+		config.conf.manualActivateProfile(None)
+		config.conf["numpadNavMode"]["initialNumlockState"] = 1
+	""")
+	for name, wanted in (("numbers", 1), (None, 0), ("numbers", 1), (None, 0)):
+		session.run(f"import config\nconfig.conf.manualActivateProfile({name!r})")
+		time.sleep(0.6)
+		assert session.run(NUM_LOCK) & 1 == wanted, name
+		print(f"Profile {name or 'normal configuration'}: Num Lock {'on' if wanted else 'off'}")
+	session.end()
+
+
+PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Numpad page</title></head><body>
+<h1>Top of the page</h1><p>First words here.</p><p>Second words here.</p><p>The very last words.</p></body></html>"""
+
+
+def test_onAPage(start, desktop, tmp_path):
+	"""In browse mode the numpad's arrows, Home and End read the page as the other arrows do."""
+	session = start(route="kernel")
+	page = tmp_path / "page.html"
+	page.write_text(PAGE, encoding="utf-8")
+	mark = session.mark()
+	startFirefox(desktop, page.as_uri())
+	session.heard("Numpad page", since=mark, timeout=60)
+	time.sleep(2)
+	toggle(session, "Windows")
+	for key, words in (
+		("control+KP_Home", "Top of the page"), ("KP_Down", "First words here."), ("KP_Down", "Second words here."),
+		("KP_Up", "First words here."), ("KP_Right", "i"), ("control+KP_Right", "words"), ("KP_End", "."), ("KP_Home", "F"),
+		("control+KP_End", "The very last words."),
+	):
+		mark = session.mark()
+		session.press(key)
+		session.heard(words, since=mark)
+		print(f"{key}: {session.quiet(mark, 0.4)}")
+	session.end()
+
+
+def test_manyLanguages(start):
+	"""Its words come in the language of Linda."""
+	session = start(more="[general]\nlanguage = de")
+	mark = session.mark()
+	session.press("alt+Insert+KP_Add")
+	session.wait(lambda: session.speech(mark), mark, "the mode")
+	said = session.quiet(mark)
+	print(said)
+	assert said and plain(said[0]) != plain("Numpad mode Windows.") and "windows" in plain(said[0])
+	guide = session.run("""
+		import addonHandler
+		addon = next(a for a in addonHandler.getRunningAddons() if a.name == "numpadNavMode")
+		result = [addon.getDocFilePath(), addon.manifest["summary"]]
+	""")
+	print(guide)
+	assert guide[0].endswith("/de/readme.html")
+	session.end()
